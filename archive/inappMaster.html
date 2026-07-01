@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-App Base con Temas y Layouts</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+      /* =========================================
+       1. GLOBALES Y FUENTES
+       ========================================= */
+      @font-face {
+        font-family: 'PP Object Sans';
+        src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/66b4dcb90f5403006012d606/original.ttf?1723129017') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'PP Object Sans Bold';
+        src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/66b4dcb9aceef4006150ffa4/original.ttf?1723129017') format('truetype');
+        font-weight: bold;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'PP Object Sans Medium';
+        src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/6750cc761e8b940063b07137/original.ttf?1733348470') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'PP Object Sans Heavy';
+        src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/692078e5d96501006360d012/original.otf?1763735781') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        font-family: 'PP Object Sans', sans-serif;
+        margin: 0px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p {
+        margin: 0px;
+        padding: 0px;
+      }
+
+      /* =========================================
+       2. VARIABLES DE TEMAS (Ajustadas)
+       ========================================= */
+      [data-theme="neon"] {
+        --bg-inapp: linear-gradient(165deg, #FF7A4D 0%, #FF2526 80%, #FF4583 100%);
+        --color-texto: #FFF4F2;
+        --color-destacado: #FFFFFF;
+        --subtono-1: #E02E19;
+        --subtono-2: #9E190D;
+      }
+
+      [data-theme="beige"] {
+        --bg-inapp: #FFF0DD;
+        --color-texto: #633D11;
+        --color-destacado: #B7762D;
+        --subtono-1: #F2D3AE;
+        --subtono-2: #D89950;
+      }
+
+      [data-theme="morado"] {
+        --bg-inapp: #E5DCFF;
+        --color-texto: #0B1066;
+        --color-destacado: #5C33B3;
+        --subtono-1: #C2AEF2;
+        --subtono-2: #7C52D8;
+      }
+
+      [data-theme="turbo"] {
+        --bg-inapp: #248F63;
+        --color-texto: #D1F4E4;
+        --color-destacado: #FFFFFF;
+        --subtono-1: #1F7A54;
+        --subtono-2: #15543A;
+      }
+
+      [data-theme="turbo-rest"] {
+        --bg-inapp: #F2ED93;
+        --color-texto: #534E1B;
+        --color-destacado: #302B0F;
+        --subtono-1: #DDD76D;
+        --subtono-2: #A49D36;
+      }
+
+      [data-theme="blanco"] {
+        --bg-inapp: #FFFFFF;
+        --color-texto: #000000;
+        --color-destacado: #000000;
+        --subtono-1: #999999;
+        --subtono-2: #2b2a2a;
+      }
+
+      [data-theme="pro-black"] {
+        --bg-inapp: #E8E8E8;
+        --color-texto: #646464;
+        --color-destacado: #000000;
+        --subtono-1: #1F1F1F;
+        --subtono-2: #0F0F0F;
+      }
+
+      [data-theme="pro"] {
+        --bg-inapp: #262626;
+        --color-texto: #F9F9F9;
+        --color-destacado: #F8B76F;
+        --subtono-1: #646464;
+        --subtono-2: #191919;
+      }
+
+      [data-theme="celeste"] {
+        --bg-inapp: #D9F1FF;
+        --color-texto: #1A566F;
+        --color-destacado: #0F3749;
+        --subtono-1: #BBDEFB;
+        --subtono-2: #90CAF9;
+      }
+
+      [data-theme="rts-diamante"] {
+        --bg-inapp: linear-gradient(#2F2F2F, #000000);
+        --color-texto: #e2e2e2;
+        --color-destacado: #FFFFFF;
+        --subtono-1: #4D4D4D;
+        --subtono-2: #808080;
+      }
+
+      [data-theme="oscuro"] {
+        --bg-inapp: #000000;
+        --color-texto: #FFFFFF;
+        --color-destacado: #F8B76F;
+        --subtono-1: #e2e2e2;
+        --subtono-2: #9c9c9c;
+      }
+
+      /* =========================================
+       3. GENERALES DEL INAPP
+       ========================================= */
+      .contenedorfondo-flex {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.7);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9990;
+        box-sizing: border-box;
+      }
+
+      .backdrop-cierre {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .contenedorinapp-flex {
+        position: relative;
+        background: var(--bg-inapp);
+        overflow: hidden;
+        box-shadow: 2vw 2vw 2vw rgba(0, 0, 0, 0.15);
+        z-index: 2;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+        /*Cuando tenga fondo*/
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .close {
+        position: relative;
+        width: 8vw;
+        height: 8vw;
+        background-color: rgba(96, 96, 96, 0.5);
+        border-radius: 50%;
+        z-index: 3;
+        flex-shrink: 0;
+        background-image: url("https://braze-images.com/appboy/communication/assets/image_assets/images/6a2aca7212769900831f4fcb/original.png?1781189234");
+        background-size: 45%;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .cintillo {
+        position: relative;
+        display: none;
+        width: 100%;
+        height: 11vw;
+        background: url(https://braze-images.com/appboy/communication/assets/svg_assets/files/6a02420a3594eb0081ca02e6/original.svg?1778532874) center center / cover no-repeat;
+        background-color: #008F39;
+        z-index:3;
+      }
+
+      [data-theme="turbo"] .cintillo,
+      [data-theme="turbo-rest"] .cintillo {
+        display: block;
+      }
+
+      .text-h1 {
+        font-size: 13.5vw;
+        line-height: 13.7vw;
+        color: var(--color-texto);
+        display: block;
+      }
+
+      .text-h2 {
+        font-size: 8vw;
+        line-height: 8.16vw;
+        color: var(--color-texto);
+        display: block;
+      }
+
+      .text-h3 {
+        font-size: 5.4vw;
+        line-height: 6.21vw;
+        color: var(--color-texto);
+        display: block;
+      }
+
+      .text-h4 {
+        font-size: 4.6vw;
+        line-height: 5.29vw;
+        color: var(--color-texto);
+        display: block;
+      }
+
+      .text-body1 {
+        font-size: 3.8vw;
+        line-height: 4.94vw;
+        color: var(--color-texto);
+        display: block;
+      }
+
+      .text-body2 {
+        font-size: 3vw;
+        line-height: 3.9vw;
+        color: var(--color-texto);
+        display: block;
+      }
+
+      .text-legal {
+        font-size: 1.8vw;
+        line-height: 2vw;
+        color: var(--color-texto);
+        display: block;
+      }
+
+      .text-destacado {
+        color: var(--color-destacado);
+      }
+
+      /* =========================================
+       4. VARIANTES DE LAYOUT
+       ========================================= */
+      .inapp-center {
+        justify-content: center;
+      }
+
+      .inapp-center .contenedorinapp-flex {
+        width: 90vw;
+        height: auto;
+        border-radius: 8vw;
+      }
+
+      .inapp-center .close {
+        margin-top: 5vw;
+      }
+
+      .inapp-bottom {
+        justify-content: flex-end;
+      }
+
+      .inapp-bottom .contenedorinapp-flex {
+        width: 100vw;
+        height: auto;
+        border-radius: 10vw 10vw 0 0;
+      }
+
+      .inapp-bottom .close {
+        order: -1;
+        margin-bottom: 5vw;
+      }
+
+      .inapp-top {
+        justify-content: flex-start;
+        padding-top: 2vh;
+      }
+
+      .inapp-top .contenedorinapp-flex {
+        width: 90vw;
+        height: auto;
+        border-radius: 6vw;
+      }
+
+      .inapp-top .close {
+        align-self: flex-end;
+        margin-right: 5vw;
+        margin-top: 1vw;
+      }
+
+      .inapp-full-screen {
+        justify-content: center;
+      }
+
+      .inapp-full-screen .contenedorinapp-flex {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+      }
+
+      .inapp-full-screen .close {
+        position: absolute;
+        bottom: 5vh;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /*Pildora o tag*/
+    .pildora-tag-img {
+        max-height: 9vw; 
+        max-width: 80vw; 
+        width: auto;
+        height: auto;
+        display: block;
+        /* Nuevas reglas para protegerla en Flexbox */
+        flex-shrink: 0;
+        align-self: center; /* Centra la imagen y evita que se estire a los lados */
+    }
+
+    /*Sellos*/
+    .sellos-img {
+        max-height: 10vw; 
+        max-width: 80vw; 
+        width: auto;
+        height: auto;
+        display: block;
+        /* Nuevas reglas para protegerla en Flexbox */
+        flex-shrink: 0;
+        align-self: center; /* Centra la imagen y evita que se estire a los lados */
+    }
+
+/* =========================================
+   CONTENEDORES ESTRUCTURALES
+   ========================================= */
+/* Contenedor con padding para agrupar textos, listas, etc. */
+
+.container-padded {
+  padding: 5vw 5vw; /* O el valor de padding que maneje tu diseño (ej. 24px) */
+  width: 100%;
+  box-sizing: border-box;
+  /* Nuevas reglas Flexbox */
+  display: flex;
+  flex-direction: column;
+  gap: 4vw; /* Ajusta este valor según el espacio que necesites */
+}
+
+/* Contenedor sin padding para imágenes full-width, carruseles, etc. */
+
+.container-full {
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SISTEMA DE AGRUPACIÓN
+   ========================================= */
+/* Agrupa lógicamente elementos complejos (ej. h1 y h2) manteniéndolos juntos */
+
+.text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Separación pequeña y controlada entre textos del mismo grupo */
+}
+
+/* =========================================
+   SISTEMA DE ÁTOMOS Y UTILIDADES DE TEXTO
+   ========================================= */
+
+
+.align-left {
+
+  text-align: left;
+
+}
+.align-center {
+
+  text-align: center;
+
+}
+.align-right {
+
+  text-align: right;
+
+}
+.align-justify {
+
+  text-align: justify;
+
+}
+
+.regular {
+
+  font-family: "PP Object Sans", sans-serif;
+
+}
+.medium {
+
+  font-family: "PP Object Sans Medium", sans-serif;
+
+}
+.bold {
+
+  font-family: "PP Object Sans Bold", sans-serif;
+
+}
+.heavy {
+
+  font-family: "PP Object Sans Heavy", sans-serif;
+
+}
+
+
+      /* =========================================
+       6. SISTEMA DE LOGOS
+       ========================================= */
+      .atomo-logo-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: auto; /* Antes 100% */
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      .logo-panoramico {
+        width: 50vw;
+        height: 9vw;
+        border-radius: 2vw; 
+        overflow: hidden; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .logo-cuadrado {
+        width: 20vw;
+        height: 20vw; /* Forzamos el cuadrado perfecto */
+        border-radius: 2vw; /* O el radio que necesites */
+        overflow: hidden; /* Esto recorta cualquier fondo de color que intente desbordarse */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+      }
+
+
+
+      /* Nuevo Átomo: Logo flotante en la esquina superior izquierda */
+      .atomo-logo-flotante {
+        position: absolute;
+        top: 3vw; 
+        left: 3vw; 
+        width: 14vw; 
+        height: 14vw; 
+        background-color: transparent; 
+        border-radius: 1.5vw; /* Radio escalable */
+        overflow: hidden; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 1vw 2vw rgba(0, 0, 0, 0.15); 
+        z-index: 2; 
+      }
+
+      .atomo-logo-flotante img {
+        width: 100%; 
+        height: 100%;
+        object-fit: cover;
+      }
+
+
+      /* =========================================
+       NUEVAS CLASES: SISTEMA DE GRILLAS PARA LOGOS
+       ========================================= */
+      
+      /* Nueva Molécula: Contenedor Grid base */
+      .mol-grilla-logos {
+        display: grid;
+        gap: 2vw; /* Ajusta este valor si necesitas más o menos espacio entre logos */
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      /* Modificadores de la grilla */
+      .grilla-2-cols {
+        grid-template-columns: repeat(2, 1fr);
+        width: 66%; /* Ajuste para que los logos midan lo mismo que en la de 3 */
+        margin-left: auto;
+        margin-right: auto;
+        justify-items: center;
+      }
+
+      .grilla-3-cols {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grilla-4-logos {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: none; /* Eliminamos la estructura 2x2 anterior */
+      }
+
+      /* Nuevo Átomo: Logo cuadrado fluido (Se adapta al ancho de la celda del grid) */
+      .logo-cuadrado-fluido {
+        width: 100%;
+        aspect-ratio: 1 / 1; /* Fuerza el cuadrado perfecto sin usar vw estáticos */
+        border-radius: 2vw; /* Mantiene el radio original */
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent; /* Por si la imagen tiene transparencias */
+      }
+
+      .logo-cuadrado-fluido img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* =========================================
+       7. SISTEMA DE ÍCONOS Y MOLÉCULAS DE LAYOUT
+       ========================================= */
+      /* --- EL ÁTOMO DE ÍCONO --- 
+       Controla puramente la imagen y sus escalas. */
+      .atomo-icono {
+        flex-shrink: 0;
+        /* Regla de oro: Evita que el texto aplaste al ícono si el texto es muy largo */
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Tamaños de Íconos */
+      .icon-sm {
+        width: 4vw;
+        height: 4vw;
+      }
+
+      .icon-md {
+        width: 8vw;
+        height: 8vw;
+      }
+
+      .icon-lg {
+        width: 12vw;
+        height: 12vw;
+      }
+
+      .icon-xl {
+        width: 18vw;
+        height: 18vw;
+      }
+
+      /* --- LAS MOLÉCULAS DE LAYOUT ---
+       Contenedores para mezclar Átomos de Texto y Átomos de Íconos */
+      /* Fila: Para alinear un ícono al lado de un texto (Ideal para listas o bullets) */
+      .mol-fila-icono-izquierda {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        /* Centra el ícono con el texto verticalmente */
+        justify-content: flex-start;
+        /* Alinea hacia la izquierda por defecto */
+        gap: 3vw;
+        /* Espacio respirable entre el ícono y el texto */
+      }
+
+
+      .mol-fila-icono-centrada {
+         display: flex; /* Crucial para que icono y texto estén en la misma fila */
+         flex-direction: row;
+         align-items: center;
+         gap: 3vw; /* Espacio entre el icono y el texto solicitado por el cliente */
+         width: fit-content; 
+         margin-left: auto;
+         margin-right: auto;
+         justify-content: flex-start; 
+       }
+
+      /* Columna: Para apilar un ícono gigante y un texto debajo (Ideal para mensajes de éxito/error) */
+      .mol-columna-icono {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* Centra horizontalmente */
+        text-align: center;
+        gap: 2vw;
+      }
+
+      /* Regla de limpieza: Si metemos un .atomo-texto dentro de una molécula, le quitamos su margen y ancho 
+       para que Flexbox controle el flujo y no haya doble espaciado. */
+      .mol-fila-icono .atomo-texto,
+      .mol-columna-icono .atomo-texto {
+        width: auto;
+        margin-bottom: 0;
+      }
+
+      /* =========================================
+       7. SISTEMA DE IMÁGENES MATEMÁTICAS
+       ========================================= */
+      .img-silueta {
+        object-fit: contain;
+        width: 100%;
+        height: 100%;
+      }
+
+      .img-completa {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+      }
+
+      .atomo-caja-img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: auto;
+        margin-right: auto;
+        overflow: hidden;
+        position: relative;
+        border-radius: 2vw;
+        height: auto;
+      }
+
+      /* Anchos */
+
+      .img-w-sm {
+        width: 40vw;
+      }
+
+      .img-w-md {
+        width: 60vw;
+      }
+
+
+      .img-w-full {
+        width: 100%;
+      }
+
+      /* Proporciones */
+      .img-ratio-cuadrado {
+        aspect-ratio: 1 / 1;
+      }
+
+      .img-ratio-banner {
+         aspect-ratio: 21 / 9; 
+         border-radius: 0;
+      }
+
+      /* =========================================
+       8. SISTEMA DE OVERLAYS Y FONDOS
+       ========================================= */
+      .fondo-imagen-custom {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      /* Safe Area Inamovible */
+      .safe-area-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 12vw 5vw 10vw 5vw;
+        box-sizing: border-box;
+        align-items: center;
+      }
+
+      /* Base del Overlay */
+      .overlay-base {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Direcciones del Overlay */
+      .overlay-bottom {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0) 80%);
+      }
+
+      .overlay-top {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0) 80%);
+      }
+
+      .overlay-center {
+        background: radial-gradient(circle at center, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 75%);
+      }
+
+      .overlay-full {
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .overlay-top-bottom {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0.5) 100%);
+      }
+
+      .overlay-none {
+        background: transparent;
+        display: none;
+      }
+
+      /* Modificadores de intensidad (Opcionales para el CMS) */
+      .intensidad-suave {
+        opacity: 0.5;
+      }
+
+      .intensidad-fuerte {
+        opacity: 1;
+      }
+
+      /* =========================================
+       9. SISTEMA DE CALL TO ACTION (MODIFICADO)
+       ========================================= */
+      /* Contenedor macro: espaciado inferior y hereda padding lateral */
+      .atomo-caja-cta {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 4vw; /* Define la separación con los legales */
+      }
+
+      /* Estructura base del botón (independiente del color) */
+      .cta-base {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10vw;
+        text-decoration: none;
+        font-family: 'PP Object Sans', sans-serif;
+        text-align: center;
+        box-sizing: border-box;
+        border: none;
+        padding: 3.5vw 0vw;
+        font-size: 4.5vw;
+        line-height: 4.5vw;
+        width: 100%;
+      }
+
+      /* Lógica de CTA por Defecto (Verde para todos, excepto Pro) */
+      .cta-default {
+        background-color: #34C85A;
+        color: #ffffff;
+      }
+      
+      /* Excepciones Automáticas para los Temas Pro */
+      [data-theme="pro"] .cta-default,
+      [data-theme="pro-black"] .cta-default {
+        background: #EDAD5B;
+        color: #000000;
+      }
+
+      /* Variantes de Color Específicas (Fuerzan el color ignorando el tema) */
+      .cta-tema {
+        background-color: var(--color-destacado);
+        color: var(--bg-inapp); /* Contraste automático según el tema */
+      }
+      .cta-verde {
+        background-color: #34C85A;
+        color: #ffffff;
+      }
+      .cta-neon {
+        background: #FE3F23;
+        color: #ffffff;
+      }
+      .cta-pro {
+        background: #EDAD5B;
+        color: #000000;
+      }
+      .cta-blanco {
+        background-color: #FFFFFF;
+        box-shadow: 1vw 1vw 2vw rgba(0,0,0,0.15);
+        border: 1px solid #f5f5f5;
+      }
+      /* Única clase para modificar color de texto (requiere span interno) */
+      .cta-blanco .txt-gradiente {
+        background: linear-gradient(to right, #FF8231 0%, #E8577B 100%);
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+
+      /* =========================================
+       COMPONENTE DE CAJA DE PREMIO
+       ========================================= */
+
+      /* Nueva Molécula: Añade el estilo visual del premio sobre la caja de imagen base */
+      .mol-caja-deal {
+        background-color: rgba(255, 255, 255, 0.2); 
+        border: 1px solid #FFFFFF; 
+        /* Sombras idénticas a tu código original */
+        -webkit-box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
+        box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
+      }
+
+
+      /* =========================================
+       ATOMOS DE UTILIDAD: ESPACIADO (GAPS)
+       ========================================= */
+      .gap-xs { gap: 2vw; }
+      .gap-sm { gap: 3vw; }
+      .gap-md { gap: 4vw; }
+      .gap-lg { gap: 6vw; }
+
+
+  /* =========================================
+   NUEVOS ÁTOMOS UTILITARIOS (Alineación Flexbox)
+   ========================================= */
+
+
+/* 1. Modificador para que el contenedor se ajuste al contenido real */
+.container-fit {
+  
+  width: fit-content !important;
+  display: flex;
+  flex-direction: column;
+  align-self: center; /* Esto lo mantiene centrado en el fondo rojo */
+}
+
+/* 2. Alineación a la IZQUIERDA y sus efectos en los hijos */
+.items-start { 
+  align-items: flex-start !important; 
+}
+
+
+/* Cuando el contenedor sea items-start, forzamos el contenido interno de los logos */
+.items-start .atomo-logo-wrapper,
+.items-start .logo-panoramico,
+.items-start .logo-cuadrado,
+.items-start .mol-fila-icono-centrada {
+  justify-content: flex-start !important;
+  width: fit-content; /* Para que no fuerce un ancho de 50vw si el logo es más pequeño */
+}
+
+/* 2. El "toque maestro": Forzamos a la imagen del logo a pegarse a la izquierda de su caja */
+.items-start .img-silueta {
+  object-position: left center;
+}
+
+.items-start .atomo-caja-img,
+.items-start .pildora-tag-img,
+.items-start .sellos-img {
+  margin-left: 0;
+  margin-right: 0;
+  align-self: flex-start;
+}
+
+/* 3. Alineación al CENTRO y sus efectos en los hijos */
+.items-center { 
+  align-items: center; 
+}
+
+.items-center .atomo-logo-wrapper,
+.items-center .mol-fila-icono-centrada {
+  justify-content: center;
+}
+
+.items-center .atomo-caja-img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================
+   NUEVAS MOLÉCULAS ESTRUCTURALES
+   ========================================= */
+/* Molécula independiente para CTA y Legales */
+.mol-footer {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0vw 5vw 8vw 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+}
+
+
+/* =========================================
+   COMPONENTE: DEAL BOX HTML
+   ========================================= */
+
+/* 1. LA TARJETA PRINCIPAL (Contenedor) */
+/* Agrupa todo con un fondo blanco y esconde lo que se salga de los bordes redondeados */
+.mol-caja-deal-html {
+  width: 100%;
+  background-color: transparent;
+  border-radius: 4vw; 
+  overflow: hidden; /* Crucial: Evita que el banner cuadrado rompa las esquinas redondeadas */
+  display: flex;
+  flex-direction: column;
+  -webkit-box-shadow: 5px 5px 19px 0px rgba(0,0,0,0.4); 
+  box-shadow: 5px 5px 19px 0px rgba(0,0,0,0.4);
+
+}
+
+/* 2. EL TAG DE DESCUENTO */
+/* Se posiciona de forma absoluta en la esquina superior derecha del banner */
+.atomo-tag-top-right {
+  position: absolute;
+  top: 3vw;
+  right: 3vw;
+  background-color: #E8B900; /* Color mostaza de la imagen */
+  color: #000000;
+  padding: 1.5vw 3vw;
+  border-radius: 1vw; /* Un radio sutil para suavizar las esquinas */
+  font-family: 'PP Object Sans Bold', sans-serif;
+  font-size: 3.5vw;
+  z-index: 2; /* Para que quede por encima de la imagen de fondo */
+}
+
+/* 3. LA FRANJA INFERIOR BLANCA */
+/* Contenedor Flexbox para poner los precios a la izquierda y el nombre a la derecha */
+.mol-fila-precios {
+  display: flex;
+  flex-direction: row;
+  align-items: center; /* Centra verticalmente ambos lados */
+  padding: 6vw 5vw; /* Espacio interior para que no quede pegado a los bordes */
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 4. COLUMNA IZQUIERDA (Precios) */
+.columna-precio {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Ocupa la mitad del espacio */
+  align-items: flex-start; /* Alinea los textos a la izquierda */
+  gap: 1vw; /* Separación pequeña entre el precio viejo y el nuevo */
+}
+
+/* 5. TEXTO TACHADO */
+/* Un átomo utilitario simple solo para tachar el texto */
+.text-tachado {
+  text-decoration: line-through;
+  color: var(--color-texto);
+}
+
+/* 6. COLUMNA DERECHA (Nombre del producto con línea divisoria) */
+.columna-producto {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Ocupa la otra mitad del espacio */
+  align-items: flex-start;
+  border-left: 0.4vw solid var(--color-texto); /* Esta es la línea vertical gris (|) de tu imagen */
+  padding-left: 4vw; /* Empuja el texto hacia la derecha para que no toque la línea */
+  margin-left: 3vw; /* Aleja la línea de la columna de precios */
+  color: #000000;
+}
+
+/* Fuerza al contenedor a usar el degradado solo cuando el tema sea neon */
+[data-theme="neon"] .contenedorinapp-flex {
+  background-image: var(--bg-inapp) !important;
+}
+      
+    </style>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  </head>
+  <body data-theme="pro">
+    <div class="contenedorfondo-flex inapp-bottom">
+      <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
+
+      <div class="contenedorinapp-flex" style="background-image: url('url-fondo-aqui')";>
+
+        <div class="overlay-base overlay-none"></div>
+
+        <div class="cintillo"></div>
+
+
+        <div class="container-padded">
+  
+             <div hx-get="/moleculas/header-sello-text.html" hx-trigger="load" hx-swap="outerHTML"> </div>
+
+           </div>
+
+            <!--Cierre Container Padded-->
+
+
+
+
+           <!--Footer-->
+           <div hx-get="/moleculas/footer.html" hx-trigger="load" hx-swap="outerHTML"> </div>
+
+         
+
+
+      </div>
+      <a href="#" class="close" onclick="brazeBridge.closeMessage()"></a>
+    </div>
+
+  </body>
+</html>

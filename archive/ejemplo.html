@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+</head>
+
+<style>
+@font-face {
+    font-family: 'PP Object Sans';
+    src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/66b4dcb90f5403006012d606/original.ttf?1723129017') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'PP Object Sans Bold';
+    src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/66b4dcb9aceef4006150ffa4/original.ttf?1723129017') format('truetype');
+    font-weight: bold;
+    font-style: bold;
+}
+@font-face {
+    font-family: 'PP Object Sans Medium';
+    src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/6750cc761e8b940063b07137/original.ttf?1733348470') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+body {
+    font-family: 'PP Object Sans', sans-serif;
+    margin: 0px;
+    width: 100%;
+    height: 100%;
+    vertical-align: middle;
+    background-color: rgba(0, 0, 0, 0.7);
+
+}
+.contenedorfondo {
+    width: 100%;
+    height: 100vh;
+    vertical-align: middle;
+}
+.contenedorinapp {
+    vertical-align: middle;
+    width: 90vw;
+    height: auto;
+    border-radius: 5vw;
+    box-shadow: 2vw 2vw 2vw rgba(0,0,0,0.15);
+	position: relative;
+}
+.close {
+    position: absolute;
+    margin: 0 auto;
+    width: 55%;
+    height: 55%;
+    max-width: 30px;
+    max-height: 30px;
+    margin-left: -15px;
+    margin-top: 3vw;
+    z-index: 9999;
+    border-radius: 90px;
+    background-image: url("https://lh3.googleusercontent.com/d/1Mj5Ohib4h7WBUhk5JVCSQrNhoy6314zs");
+    background-size: 45%;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: rgba(96, 96, 96, 0.5);
+}
+.tagtitle {
+    top: -5vw;
+    position: relative;
+    padding-top: -5vw;
+    z-index: 999;
+}
+.tagtitle img {
+    border-radius: 200px;
+    height: auto;
+}
+.contenedor-img-top {
+    width: 100%;
+    height: 60vw;
+    margin-top: -16vw;
+    overflow: hidden;
+    border-radius: 8vw 8vw 0 0;
+    position: relative;
+}
+.contenedor-img-top img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.contenedor-img-bottom {
+    width: 100%;
+    min-height: 60vw;
+    margin-bottom: -5vw;
+    overflow: hidden;
+    border-radius: 0 0 5vw 5vw;
+    position: relative;
+}
+.contenedor-img-bottom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+	
+.contenedor-img-bottom-gradient{
+    width: 100%;
+    min-height: 60vw;
+    margin-bottom: -5vw;
+    overflow: hidden;
+    border-radius: 0 0 5vw 5vw;
+    position: relative;
+}
+.contenedor-img-bottom-gradient img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.contenidoinapp {
+    position: relative;
+    margin-top: -5vw;
+}
+.contenidoinapp .cintillo {
+    border-radius: 0vw 0vw 8vw 8vw;
+    overflow: hidden;
+}
+.alineadocenter {
+    display: inline-block;
+    text-align: center;
+}
+.alineadoleft {
+    text-align: left;
+    margin: 0 auto;
+    width: fit-content;
+    display: inline-block;
+}
+
+.logo-wrapper {
+    position: relative;
+}
+
+
+.logo {
+    width: 16vw;
+    height: 16vw;
+    background-color: #FF0000;
+    border-radius: 50%;
+    border: 0.8vw solid #FFFFFF;
+    overflow: hidden;
+    z-index: 9999;
+    display: flex;
+}
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+.alineadoleft .logo {
+    left: 0;
+}
+.alineadocenter .logo {
+    left: 50%;
+    transform: translateX(-50%);
+}
+	
+.overlay-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 5vw 5vw; /* Igual al contenedorinapp */
+
+}
+
+.overlay-bottom[data-overlay="gradient"] {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 60%);
+}
+
+.overlay-bottom[data-overlay="opacity"] {
+  background: rgba(0, 0, 0, 0.5);
+}
+.ctaverde {
+    border-radius: 10vw;
+    width: 80%;
+    padding: 2.5vw 0vw;
+    background-color: #34C85A;
+    text-decoration: none;
+    font-size: 5vw;
+    line-height: 5vw;
+    text-align: center;
+    color: #ffffff;
+    font-family: PP Object Sans Medium;
+    margin-top: 10px;
+}
+.ctaneon {
+    border-radius: 10vw;
+    width: 80%;
+    padding: 2.5vw 0vw;
+    background: rgb(255,103,45);
+    background: linear-gradient(132deg, rgba(255,103,45,1) 0%, rgba(255,61,84,1) 100%);
+    text-decoration: none;
+    font-size: 5vw;
+    line-height: 5vw;
+    text-align: center;
+    color: #ffffff;
+    font-family: PP Object Sans Medium;
+    margin-top: 10px;
+}
+.ctablanco {
+    border-radius: 10vw;
+    width: 80%;
+    padding: 2.5vw 0vw;
+    background: #FFFFFF;
+    text-decoration: none;
+    font-size: 5vw;
+    line-height: 5vw;
+    text-align: center;
+    font-family: PP Object Sans Medium;
+    margin-top: 10px;
+    box-shadow: 1vw 1vw 2vw rgba(0,0,0,0.15);
+    border: 1px solid #f5f5f5;
+}
+/* aqui se cambian los colores del gradiente del texto para el CTA BLANCO */
+.ctablanco span {
+    background: #CC15CB;
+    background: linear-gradient(to right, #CC15CB 0%, #7415C8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.ctapro {
+    border-radius: 10vw;
+    width: 80%;
+    padding: 2.5vw 0vw;
+    background: rgb(255,200,124);
+    background: linear-gradient(132deg, rgba(255,200,124,1) 0%, rgba(244,149,2,1) 100%);
+    text-decoration: none;
+    font-size: 5vw;
+    line-height: 5vw;
+    text-align: center;
+    color: #000000;
+    font-family: PP Object Sans Medium;
+    margin-top: 10px;
+}
+.cta-bottom {
+    position: absolute;
+    bottom: 10vw;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    width: 100%;
+}
+[data-showlogo="false"] {
+    display: none !important;
+}
+[data-showlogo="true"] {
+    display: flex !important;
+}
+</style>
+
+<body>
+
+<!-- Contenedor opacidad gris -->
+<table class="contenedorfondo" align="center" border="0" cellspacing="0" cellpadding="0" >
+  <tbody>
+    <tr>
+      <td align="center" valign="middle" style="vertical-align: middle;"><!-- --> <!-- --> 
+        <!-- Contenedor inapp -->
+        
+        <div class="contenedorinapp" style="background: #000000 url(https://lh3.googleusercontent.com/d/1UVWJQQS7OIj368aW1MAnf8Nmb1EJlTHV) no-repeat center bottom / cover ">
+          <!-- en el background-color:#FFFFFF; reemplazar # por hexadecimal del fondo -->
+			
+			<!-- opacity and grandient  -->
+			 <!-- data-overlay="gradient" / "opacity" -->
+			  <div class="overlay-bottom" data-overlay="gradient"></div>
+
+          <!-- Tag -->
+          <div class="tagtitle"> <img  border="0" alt="TAG" data-proportionally-constrained="true" data-responsive="false"  style="border: 0px solid #FFFFFF; max-width: 60vw;" src="https://lh3.googleusercontent.com/d/1vV393RVtr2O1DO3yFTCtBZfYEnvpLJfD">
+
+          </div>
+
+          <!-- Contenido Inapp (este contenedor tiene el padding negativo para igualar al Tag ) -->
+          <div class="contenidoinapp" >
+ 	
+ 
+            <div style="padding: vw 8vw 0vw 8vw">
+              <!-- Alineado Inapp -->
+              <div class="alineadoleft" >
+				    
+                 <div style="height: 20vw;"></div>
+				  
+				<!--Logo-->	
+				 <div class="logo-wrapper" >
+              <div class="logo" data-showlogo="true" > <img src="https://lh3.googleusercontent.com/d/14w4SH3_-cAvLw0AvUPXuzmt7EomRKJGw" alt="Logo"> </div>
+               </div> <!-- Show Logo = "true" / Hide Logo = "false" -->
+
+         		 <div style="height: 5vw;"></div>
+				  
+                <!-- Texto -->
+                <div style="display: inline-block;"> <span style=" color: #ffffff; font-family: PP Object Sans; font-size: 7vw; line-height: 7vw;">Lorem Ipsum<br>
+                  </span> <span style=" color: #FFFFFF; font-family: PP Object Sans Medium; font-size: 12vw; line-height: 12vw; ">XX% <strong>OFF</strong><br>
+                  </span> <span style=" color: #ffffff; font-family: PP Object Sans;  font-size: 7vw; line-height: 7vw; ">dolor sit ametds<br>
+                  </span> <span style="  background: #FFC87C;
+    background: linear-gradient(to right, #F49502 0%, #F49502 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; font-family: PP Object Sans Medium ; font-size: 7vw; line-height: 7vw;  ">txt grad<br>
+                  </span>
+                   </div>
+				  
+         		 <div style="height: 5vw;"></div>
+
+				 <div class="imagen-peq" style="position: relative; border-collapse: collapse; margin-bottom: 10px;"> <img style="vertical-align: bottom; height: 10vw; " src="https://lh3.googleusercontent.com/d/1J0fnPsqk2xCIn24HiL3Ovwftw86jJUBl" alt="Imagen2"> </div>
+
+         		 <div style="height: 10vw;"></div>
+
+              </div>
+				
+            </div>
+            <!-- botón CTA -->
+            <a class="action-button"
+   onClick="brazeBridge.logClick('naming_boton'); window.location.href = '#'; setTimeout(() => { brazeBridge.closeMessage(); }, 800);"
+   style="text-decoration: none; margin-bottom: 10px;">
+            <div class="ctaverde"> <span>Lo quiero</span> </div>
+            </a>
+			  
+			
+            <!-- Contenedor Legales -->
+            <div style="padding: 3vw 8vw 3vw 8vw;  line-height: 2vw; ">
+            <span style=" color: #ffffff; font-size: 2vw; font-family: PP Object Sans; ">Aplican términos y condiciones. El tiempo de entrega es estimado y depende de condiciones climáticas y de tráfico. </span> 
+            </div>
+    
+          
+            <!-- Cintillo -->
+            <div class="cintillo">
+              <div style="width: 100%; height: 5vw; background: url(https://lh3.googleusercontent.com/d/1UHBWzkiXkjSxW0k8Av-QOSMiB4gQiOxo) repeat center center / auto 100% #ffffff;  position: relative; z-index: 10;"> </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Boton cerrar -->
+          <a href="#" class="close" onclick="brazeBridge.closeMessage()" > </a> 
+			<a onclick="brazeBridge.closeMessage()" style="height: 100vh; width: 100vw; position: fixed; z-index: -1; top: 0; bottom: 0; margin: auto; left: 0; display: block; "></a>
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
