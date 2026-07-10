@@ -1186,11 +1186,12 @@
 }
 
 /* =========================================
-   COMPONENTE: DEAL IMAGEN + TEXTO HTML LIBRE
+   COMPONENTE: CAJA HTML LIBRE
    ========================================= */
-/* Organismo sin fondo/caja propia: la imagen ya viene pre-compuesta (PNG transparente)
-   y el bloque inferior es HTML 100% libre, así que este wrapper solo apila y centra. */
-.org-caja-deal-imagen-html {
+/* Organismo abierto: puedes meter cualquier contenido HTML dentro (imagen, ícono,
+   texto, título, etc.); este wrapper solo aporta la caja (padding, radio, sombra)
+   y el alto controlado, sin imponer una estructura interna fija. */
+.org-caja-html-libre {
   /* Alto de referencia (imagen + texto con el copy estándar). Ajusta este valor
      si cambias el tamaño de imagen o la cantidad de líneas de texto por defecto. */
   --alto-nominal: 70vw;
@@ -1499,7 +1500,7 @@
 
                     <!--Imagen del raspable-->
 
-                    <div class="org-caja-deal-imagen-html">
+                    <div class="org-caja-html-libre">
                          
 
                       
