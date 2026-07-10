@@ -1157,6 +1157,10 @@
   background-color: rgba(255, 255, 255, 0.2);
 }
 
+[data-theme="pro"] .mol-fila-precios {
+  background-color: rgba(29, 29, 29, 0.94);
+}
+
 /* 4. COLUMNA IZQUIERDA (Precios) */
 .columna-precio {
   display: flex;
@@ -1216,6 +1220,11 @@
   min-height: var(--alto-nominal);
   max-height: calc(var(--alto-nominal) * 1.05);
   overflow: hidden;
+}
+
+[data-theme="pro"] .org-caja-html-libre {
+  background-color: rgba(29, 29, 29, 0.94);
+  border: transparent !important;
 }
 
 
@@ -1460,10 +1469,10 @@
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
   </head>
 
-  <body data-theme="neon">
+  <body data-theme="pro">
 
 
-    <div class="contenedorfondo-flex inapp-center">
+    <div class="contenedorfondo-flex inapp-full-screen">
       <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
 
       <div class="contenedorinapp-flex" style="--bg-image: url('URL-IMAGEN-FONDO');">
@@ -1475,58 +1484,125 @@
           
           <div class="contenedor-padding-centrado gap-lg">
 
-            <div class="text-group gap-md">
+            <div class="text-group gap-md" id="gira-ruleta-header">
    
-               <!--TAG O PILDORA-->
-               <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a45662c74c4330083022c3b/original.png?1782933035" class="pildora-tag-img" alt="Exclusivo Pro">
+               <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35d33040eca40083a37442/original.svg?1781912368" class="pildora-tag-img" alt="Exclusivo Pro">
 
-                <!--TEXTO GROUP-->
-
-               <div class="text-group align-center">
-
-                 <span class="text-h3 regular">Si viste pocos pedidos</span>
-                 <span class="text-h2 bold text-destacado">RASPA Y DESCUBRE</span>
-                 <span class="text-h3 regular">cómo ganar más $$$</span>
+                <div class="text-group align-center">
+                 
+                 <span class="text-h2 medium">Gira y obtén</span>
+                 <span class="text-h3 regular">descuento en tu suscripción</span>
+                 
     
                </div>
 
              </div>
 
-            <!-- Contenedor del Elemento Raspable Interactiva -->
+            <div id="container-rosca" class="ruleta-container"> 
+               
+               <div class="ruleta-pointer">
+                  <svg width="81" height="73" viewBox="0 0 81 73" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M48.5976 67.9237C44.9916 74.1694 35.9767 74.1694 32.3707 67.9237L1.26926 14.0544C-2.3367 7.80863 2.17076 0.00150313 9.3827 0.00150376L71.5857 0.0015092C78.7976 0.00150983 83.305 7.80866 79.6991 14.0544L48.5976 67.9237Z" fill="#FDE127" style="fill:var(--color-destacado);fill-opacity:1;"/></svg>
+               </div>
 
-                <div class="scratch-card-container"> 
-                   <div class="prize-layer gap-xs">
+               <div id="rosca" class="ruleta-wheel">
+                  
+                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="49.5" fill="var(--ruleta-color-fondo)" fill-opacity="var(--ruleta-transparencia-fondo)" stroke="var(--ruleta-color-borde)" stroke-width="0.4"/>
+                    
+                    <line x1="17.5" y1="17.5" x2="82.5" y2="82.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="0.6"/>
+                    <line x1="17.5" y1="82.5" x2="82.5" y2="17.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="0.6"/>
+                    
+                    <circle cx="50" cy="50" r="5" fill="var(--ruleta-color-centro)"/>
 
+                  </svg>
 
-                    <!--Imagen del raspable-->
-
-                    <div class="org-caja-html-libre">
-                         
-
-                      
-
-
-
+                  <div class="premio-ruleta premio-top">
+                     <div class="mol-columna-icono">
+                        <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f50e93c0083934ec9/original.svg?1781907983" class="atomo-icono icon-lg">
+                        <span class="text-body2 medium">5% OFF</span>
+                     </div>
                   </div>
-                   
-                      <!--CTA-->
-                    <div class="atomo-caja-cta">
-                        <a class="cta-base cta-default" href="https://www.youtube.com/watch?v=SWOz-kIwDuU" onclick="brazeBridge.logClick('0');brazeBridge.closeMessage();"> 
-      
-                           <span class="txt-gradiente">Vuelve por $$$</span> 
-    
-                        </a>
-                    </div>
 
-                   </div> 
-                   <canvas id="scratch-canvas"></canvas>
+                  <div class="premio-ruleta premio-left">
+                     <div class="mol-columna-icono">
+                        <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f50e93c0083934ec9/original.svg?1781907983" class="atomo-icono icon-lg">
+                        <span class="text-body2 medium">25% OFF</span>
+                     </div>
+                  </div>
+
+                  <div class="premio-ruleta premio-right">
+                      <div class="mol-columna-icono">
+                        <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f30b624008198b882/original.svg?1781907983" class="atomo-icono icon-lg" alt="Emoji">
+                        <span class="text-body2 medium">50% OFF</span>
+                     </div>
+                  </div>
+
+                  <div class="premio-ruleta premio-bottom">
+                     <div class="mol-columna-icono">
+                        <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f80efa30083cf0c20/original.svg?1781907983" class="atomo-icono icon-lg" alt="Emoji">
+                        <span class="text-body2 medium">Vuelve a participar</span>
+                     </div>
+                  </div>
+
+               </div>
+            </div>
+
+            <div class="mol-footer" id="girar-ruleta-footer">
+              <div class="atomo-caja-cta">
+                <a class="cta-base cta-default" href="javascript:void(0);" onclick="girarRuleta();"> 
+                  <span class="txt-gradiente">Girar Ruleta</span> 
+                </a>
+              </div>
+
+              <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
+            </div>
+
+            <div class="pantalla-resultado-ruleta" id="pantalla-resultado-ruleta">
+              
+              <div class="contenido-resultado-ruleta">
+
+                <div class="text-group gap-md">
+   
+               <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35d33040eca40083a37442/original.svg?1781912368" class="pildora-tag-img" alt="Exclusivo Pro">
+
+                <div class="text-group align-center">
+                 
+                 <span class="text-h2 medium">¡Ganaste!</span>
+                 
+    
+               </div>
+
+             </div>
+                 
+
+                 <div class="org-caja-html-libre">
+
+    <!--Agrega tu HTML aqui-->
+
+</div>
+                
+              </div>
+
+              <div class="mol-footer">
+
+                <!--CTA-->
+                <div class="atomo-caja-cta">
+                  <a class="cta-base cta-default" href="#" onclick="brazeBridge.logClick('0');brazeBridge.closeMessage();"> 
+      
+                    <span class="txt-gradiente">Quédate en Pro</span> 
+    
+                  </a>
                 </div>
 
-            <!-- Legales -->
-            <span class="text-legal align-center"> Aplican T&C </span>
+                <!--LEGALES-->
 
-          
-          </div>
+                <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
+  
+              </div>
+
+            </div>
+
+            </div>  
        
            
 
