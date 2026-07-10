@@ -815,6 +815,11 @@
         object-fit: contain;
       }
 
+      .img-auto-xs {
+        width: 30vw;
+      }
+      
+
       .img-auto-sm {
         width: 40vw;
       }
@@ -1173,6 +1178,25 @@
   color: #000000;
 }
 
+/* =========================================
+   COMPONENTE: DEAL IMAGEN + TEXTO HTML LIBRE
+   ========================================= */
+/* Organismo sin fondo/caja propia: la imagen ya viene pre-compuesta (PNG transparente)
+   y el bloque inferior es HTML 100% libre, así que este wrapper solo apila y centra. */
+.org-caja-deal-imagen-html {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 4vw;
+  background-color: rgba(255, 255, 255, 0.2); 
+  border: 1px solid #FFFFFF; 
+  /* Sombras idénticas a tu código original */
+  -webkit-box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
+        box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1)
+}
+
 
 /*Spacers*/
 
@@ -1428,19 +1452,20 @@
         <div class="cintillo"></div>
 
           
-            <div class="contenedor-padding-centrado gap-lg">
+          <div class="contenedor-padding-centrado gap-lg">
 
             <div class="text-group gap-md">
    
                <!--TAG O PILDORA-->
-               <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a04bb1698846c0083f563fa/original.png?1778694933" class="pildora-tag-img" alt="Exclusivo Pro">
+               <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a45662c74c4330083022c3b/original.png?1782933035" class="pildora-tag-img" alt="Exclusivo Pro">
 
                 <!--TEXTO GROUP-->
 
                <div class="text-group align-center">
 
-                 <span class="text-h3 regular">¡Hoy es tu día de suerte!</span>
-                 <span class="text-h2 bold text-destacado">Raspa y gana</span>
+                 <span class="text-h3 regular">Si viste pocos pedidos</span>
+                 <span class="text-h2 bold text-destacado">RASPA Y DESCUBRE</span>
+                 <span class="text-h3 regular">cómo ganar más $$$</span>
     
                </div>
 
@@ -1451,27 +1476,28 @@
                 <div class="scratch-card-container"> 
                    <div class="prize-layer gap-xs">
 
-                    <div class="img-estatica-sm org-caja-deal">
 
-                      <!--LOGO ALIEADO-->
-        
-                       <div class="atomo-logo-flotante">
+                    <!--Imagen del raspable-->
 
-                          <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a077fe38dcee50083835e76/original.jpg?1778876386">
-                  
-                      </div>
+                    <div class="img-estatica-sm org-caja-deal-imagen-html">
 
-                      <!--IMAGEN PREMIO-->
 
-                     <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a07801f416a3c0081793369/original.png?1778876446"/>
+                         <div class="mol-columna-icono">
 
-                  </div>
+    <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/69dff6173360900070db5d74/original.png?1776285206" class="atomo-icono icon-sm">
+    
+
+    <h3 class="text-h3 bold align-center">¡Felicidades!</h3>
+                
+</div>
+
+                   </div>
                    
                       <!--CTA-->
                     <div class="atomo-caja-cta">
                         <a class="cta-base cta-default" href="https://www.youtube.com/watch?v=SWOz-kIwDuU" onclick="brazeBridge.logClick('0');brazeBridge.closeMessage();"> 
       
-                           <span class="txt-gradiente">Lo quiero</span> 
+                           <span class="txt-gradiente">Vuelve por $$$</span> 
     
                         </a>
                     </div>
@@ -1481,7 +1507,7 @@
                 </div>
 
             <!-- Legales -->
-            <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
+            <span class="text-legal align-center"> Aplican T&C </span>
 
           
           </div>
