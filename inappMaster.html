@@ -1329,8 +1329,8 @@
 
  .ruleta-container {
  position: relative !important;
- width: 85vw !important;
- height: 85vw !important;
+ width: 90% !important; /* Relativo al padre real (no al viewport), evita desbordes según el layout */
+ aspect-ratio: 1 / 1 !important; /* Mantiene el círculo perfecto sin depender de un height en vw */
  margin: 0 auto !important;
  display: block;
  flex-shrink: 0 !important; /* 🔥 Crucial: Evita que Flexbox estire o altere la altura real del contenedor */
@@ -1422,7 +1422,7 @@
 .premio-top    { top: 10%; left: 50%; transform: translateX(-50%); }
 .premio-left   { left: 10%; top: 50%; transform: translateY(-50%); }
 .premio-right  { right: 10%; top: 50%; transform: translateY(-50%); }
-.premio-bottom { bottom: 10%; left: 49%; transform: translateX(-50%); }
+.premio-bottom { bottom: 10%; left: 50%; transform: translateX(-50%); }
 
 /* Contenedor flotante para el logo en el eje central */
 .ruleta-centro-logo {
@@ -1486,7 +1486,7 @@
   <body data-theme="pro-black">
 
 
-    <div class="contenedorfondo-flex inapp-top">
+    <div class="contenedorfondo-flex inapp-full-screen">
       <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
 
       <div class="contenedorinapp-flex" style="--bg-image: url('URL-IMAGEN-FONDO');">
