@@ -1432,10 +1432,18 @@
   transform: translate(-50%, -50%);
   width: 16vw;
   height: 16vw;
+  border-radius: 50%; /* Fuerza el círculo perfecto sin importar la imagen que se ponga */
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 4;
+}
+
+.ruleta-centro-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* =========================================
@@ -1530,6 +1538,12 @@
 
                   </svg>
 
+                  <!--LOGO CENTRAL (opcional, para automatizaciones)-->
+                  <!--Para OCULTARLO: cambiar style="display: flex;" por style="display: none;"-->
+                  <div class="ruleta-centro-logo" style="display: flex;">
+                     <img src="https://unico.com.co/wp-content/uploads/2025/06/frisby-2.jpg" alt="Logo">
+                  </div>
+
                   <div class="premio-ruleta premio-top">
                      <div class="mol-columna-icono">
                         <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f50e93c0083934ec9/original.svg?1781907983" class="atomo-icono icon-lg">
@@ -1587,56 +1601,16 @@
                </div>
 
              </div>
-                 
 
-                 <div class="org-caja-deal-html">
+                <div class="img-estatica-sm org-caja-deal">
 
-    <!--BANNER PRINCIPAL-->
+                  <div class="atomo-logo-flotante">
+                    <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a077fe38dcee50083835e76/original.jpg?1778876386">
+                  </div>
 
-    <div class="img-estatica-full"> 
-        
-        <!--Logo Aliado-->
-        <div class="atomo-logo-flotante">
+                  <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a394a61782c3c00b963013a/original.png?1782139488"/>
 
-            <img src="https://bulevar.com.co/wp-content/uploads/2023/07/Frisby.jpg">
-
-        </div>
-
-        <!--Tag Descuento-->
-
-        <div class="atomo-tag-top-right">
-
-            50% OFF
-
-        </div>
-
-        <!--imagen fondo banner-->
-
-        <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/69cae13bf4ecb0006354599f/original.png">
-    
-    </div>
-
-    <!--DESCRIPCION DEL PRODUCTO-->
-     
-    <div class="mol-fila-precios">
-    
-        <div class="columna-precio">
-
-            <span class="text-body1 regular text-tachado">Antes $49.000</span>
-            <span class="text-h2 heavy">$24.900</span>
-
-        </div>
-
-        <div class="columna-producto">
-
-            <span class="text-body1 regular">Mactrio mediano Big Mac</span>
-
-        </div>
-
-    </div>
-
-</div>
-                
+                </div>
               </div>
 
               <div class="mol-footer">
