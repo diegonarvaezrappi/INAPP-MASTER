@@ -1027,6 +1027,11 @@
         border: transparent!important;
       }
 
+      [data-theme="pro-black"] .org-caja-deal {
+        background-color: #FBFBFB;
+        border: transparent!important;
+      }
+
 
       /* =========================================
        ATOMOS DE UTILIDAD: ESPACIADO (GAPS)
@@ -1161,6 +1166,10 @@
   background-color: rgba(29, 29, 29, 0.94);
 }
 
+[data-theme="pro-black"] .mol-fila-precios {
+  background-color: #FBFBFB;
+}
+
 /* 4. COLUMNA IZQUIERDA (Precios) */
 .columna-precio {
   display: flex;
@@ -1224,6 +1233,11 @@
 
 [data-theme="pro"] .org-caja-html-libre {
   background-color: rgba(29, 29, 29, 0.94);
+  border: transparent !important;
+}
+
+[data-theme="pro-black"] .org-caja-html-libre {
+  background-color: #FBFBFB;
   border: transparent !important;
 }
 
@@ -1469,10 +1483,10 @@
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
   </head>
 
-  <body data-theme="pro">
+  <body data-theme="pro-black">
 
 
-    <div class="contenedorfondo-flex inapp-full-screen">
+    <div class="contenedorfondo-flex inapp-top">
       <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
 
       <div class="contenedorinapp-flex" style="--bg-image: url('URL-IMAGEN-FONDO');">
@@ -1575,9 +1589,51 @@
              </div>
                  
 
-                 <div class="org-caja-html-libre">
+                 <div class="org-caja-deal-html">
 
-    <!--Agrega tu HTML aqui-->
+    <!--BANNER PRINCIPAL-->
+
+    <div class="img-estatica-full"> 
+        
+        <!--Logo Aliado-->
+        <div class="atomo-logo-flotante">
+
+            <img src="https://bulevar.com.co/wp-content/uploads/2023/07/Frisby.jpg">
+
+        </div>
+
+        <!--Tag Descuento-->
+
+        <div class="atomo-tag-top-right">
+
+            50% OFF
+
+        </div>
+
+        <!--imagen fondo banner-->
+
+        <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/69cae13bf4ecb0006354599f/original.png">
+    
+    </div>
+
+    <!--DESCRIPCION DEL PRODUCTO-->
+     
+    <div class="mol-fila-precios">
+    
+        <div class="columna-precio">
+
+            <span class="text-body1 regular text-tachado">Antes $49.000</span>
+            <span class="text-h2 heavy">$24.900</span>
+
+        </div>
+
+        <div class="columna-producto">
+
+            <span class="text-body1 regular">Mactrio mediano Big Mac</span>
+
+        </div>
+
+    </div>
 
 </div>
                 
