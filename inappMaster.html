@@ -608,6 +608,13 @@
 
       }
 
+      /* La imagen hija se escala sola: ya no depende de una clase extra como .img-completa */
+      .logo-cuadrado img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
 
 
       /* Nuevo Átomo: Logo flotante en la esquina superior izquierda */
@@ -665,7 +672,7 @@
       }
 
       /* Nuevo Átomo: Logo cuadrado fluido (Se adapta al ancho de la celda del grid) */
-      .logo-cuadrado-fluid {
+      .logo-cuadrado-fluido {
         width: 100%;
         aspect-ratio: 1 / 1; /* Fuerza el cuadrado perfecto sin usar vw estáticos */
         border-radius: 2vw; /* Mantiene el radio original */
@@ -676,7 +683,7 @@
         background-color: transparent; /* Por si la imagen tiene transparencias */
       }
 
-      .logo-cuadrado-fluid img {
+      .logo-cuadrado-fluido img {
         object-fit: cover;
         width: 100%;
         height: 100%;
@@ -1493,19 +1500,13 @@
                     <!--Imagen del raspable-->
 
                     <div class="org-caja-deal-imagen-html">
+                         
 
-                 <div class="mol-columna-icono">
-
-    <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/69dff6173360900070db5d74/original.png?1776285206" class="atomo-icono icon-xl">
-    
-
-    <h3 class="text-h3 bold align-center">¡Felicidades!</h3>
-                
-</div>
+                      
 
 
 
-</div>
+                  </div>
                    
                       <!--CTA-->
                     <div class="atomo-caja-cta">
