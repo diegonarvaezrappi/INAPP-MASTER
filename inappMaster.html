@@ -1184,17 +1184,30 @@
 /* Organismo sin fondo/caja propia: la imagen ya viene pre-compuesta (PNG transparente)
    y el bloque inferior es HTML 100% libre, así que este wrapper solo apila y centra. */
 .org-caja-deal-imagen-html {
+  /* Alto de referencia (imagen + texto con el copy estándar). Ajusta este valor
+     si cambias el tamaño de imagen o la cantidad de líneas de texto por defecto. */
+  --alto-nominal: 70vw;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 95%;
   box-sizing: border-box;
   gap: 4vw;
-  background-color: rgba(255, 255, 255, 0.2); 
-  border: 1px solid #FFFFFF; 
+  padding: 6vw 5vw; /* Padding interno por defecto: separa imagen y texto del borde */
+  border-radius: 4vw; /* Mismo radio que tenía .img-estatica-sm */
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid #FFFFFF;
   /* Sombras idénticas a tu código original */
   -webkit-box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
-        box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1)
+        box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
+
+  /* Crecimiento controlado: si el copy es más largo, el contenedor puede crecer
+     hasta un 5% más de su alto nominal; pasado ese límite, recorta el contenido. */
+  min-height: var(--alto-nominal);
+  max-height: calc(var(--alto-nominal) * 1.05);
+  overflow: hidden;
 }
 
 
@@ -1483,12 +1496,14 @@
 
                  <div class="mol-columna-icono">
 
-    <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/69dff6173360900070db5d74/original.png?1776285206" class="atomo-icono icon-lg">
+    <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/69dff6173360900070db5d74/original.png?1776285206" class="atomo-icono icon-xl">
     
 
     <h3 class="text-h3 bold align-center">¡Felicidades!</h3>
                 
 </div>
+
+
 
 </div>
                    
