@@ -1321,12 +1321,23 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; 
+    justify-content: flex-start;
     align-items: center;
     text-align: center;
     z-index: 0;
     box-sizing: border-box;
-    padding-top: 3vw; 
+    padding-top: 3vw;
+}
+
+/* Animación del texto al revelar el premio en Raspa y Gana */
+@keyframes popInText {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+.anim-pop-text {
+    animation: popInText 0.4s cubic-bezier(0.17, 0.84, 0.44, 1) forwards;
+    display: inline-block;
 }
 
 /* =========================================
@@ -1497,10 +1508,10 @@
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
   </head>
 
-  <body data-theme="pro">
+  <body data-theme="neon">
 
 
-    <div class="contenedorfondo-flex inapp-bottom">
+    <div class="contenedorfondo-flex inapp-center">
       <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
 
       <div class="contenedorinapp-flex" style="--bg-image: url('URL-IMAGEN-FONDO');">
@@ -1522,7 +1533,12 @@
                <div class="text-group align-center">
 
                  <span class="text-h3 regular">¡Hoy es tu día de suerte!</span>
-                 <span class="text-h2 bold text-destacado">Raspa y gana</span>
+
+                 <!-- Texto que se ve ANTES de raspar. Edita aquí el mensaje inicial -->
+                 <span class="text-h2 bold text-destacado texto-antes-de-raspar">Raspa y gana</span>
+
+                 <!-- Texto que aparece DESPUÉS de raspar (reemplaza al de arriba). Edita aquí el mensaje de premio -->
+                 <span class="text-h2 bold text-destacado texto-despues-de-raspar" style="display: none;">¡Ganaste!</span>
     
                </div>
 
@@ -1533,53 +1549,21 @@
                 <div class="scratch-card-container"> 
                    <div class="prize-layer gap-xs">
 
-                    <div class="org-caja-deal-html">
+                    <div class="img-estatica-sm org-caja-deal">
 
-    <!--BANNER PRINCIPAL-->
-
-    <div class="img-estatica-full"> 
+                      <!--LOGO ALIEADO-->
         
-        <!--Logo Aliado-->
-        <div class="atomo-logo-flotante">
+                       <div class="atomo-logo-flotante">
 
-            <img src="https://bulevar.com.co/wp-content/uploads/2023/07/Frisby.jpg">
+                          <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a077fe38dcee50083835e76/original.jpg?1778876386">
+                  
+                      </div>
 
-        </div>
+                      <!--IMAGEN PREMIO-->
 
-        <!--Tag Descuento-->
+                     <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a07801f416a3c0081793369/original.png?1778876446"/>
 
-        <div class="atomo-tag-top-right">
-
-            50% OFF
-
-        </div>
-
-        <!--imagen fondo banner-->
-
-        <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/69cae13bf4ecb0006354599f/original.png">
-    
-    </div>
-
-    <!--DESCRIPCION DEL PRODUCTO-->
-     
-    <div class="mol-fila-precios">
-    
-        <div class="columna-precio">
-
-            <span class="text-body1 regular text-tachado">Antes $49.000</span>
-            <span class="text-h2 heavy">$24.900</span>
-
-        </div>
-
-        <div class="columna-producto">
-
-            <span class="text-body1 regular">Mactrio mediano Big Mac</span>
-
-        </div>
-
-    </div>
-
-</div>
+                  </div>
                    
                       <!--CTA-->
                     <div class="atomo-caja-cta">
@@ -1690,10 +1674,19 @@
                 if (cta) {
                     cta.classList.add('visible');
                 }
-                canvas.style.opacity = '0'; 
+                canvas.style.opacity = '0';
                 setTimeout(() => {
-                    canvas.style.display = 'none'; 
-                }, 300); 
+                    canvas.style.display = 'none';
+                }, 300);
+
+                /* Oculta el texto inicial y muestra el texto de premio (ambos definidos en el HTML) */
+                document.querySelectorAll('.texto-antes-de-raspar').forEach(texto => {
+                    texto.style.display = 'none';
+                });
+                document.querySelectorAll('.texto-despues-de-raspar').forEach(texto => {
+                    texto.style.display = 'inline-block';
+                    texto.classList.add('anim-pop-text');
+                });
 
                 if (typeof brazeBridge !== 'undefined') {
                     brazeBridge.logCustomEvent('Premio_Revelado', { nombre_campaña: 'Rasca_Gana_Pizza' });
