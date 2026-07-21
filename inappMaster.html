@@ -137,7 +137,7 @@
         --bg-inapp: #FFFFFF;
         --color-texto: #000000;
         --color-destacado: #000000;
-        --subtono-1: #999999;
+        --subtono-1: #C0C0C0;
         --subtono-2: #2b2a2a;
 
         /*Fondos y bordes internos contenedores*/
@@ -152,7 +152,7 @@
         --bg-inapp: #E8E8E8;
         --color-texto: #646464;
         --color-destacado: #000000;
-        --subtono-1: #1F1F1F;
+        --subtono-1: #FFFFFF;
         --subtono-2: #0F0F0F;
 
         /*Fondos y bordes internos contenedores*/
@@ -167,7 +167,7 @@
         --bg-inapp: #262626;
         --color-texto: #F9F9F9;
         --color-destacado: #F8B76F;
-        --subtono-1: #646464;
+        --subtono-1: #1D1D1D;
         --subtono-2: #191919;
 
         /*Fondos y bordes internos contenedores*/
@@ -197,7 +197,7 @@
         --bg-inapp: linear-gradient(#2F2F2F, #000000);
         --color-texto: #e2e2e2;
         --color-destacado: #FFFFFF;
-        --subtono-1: #4D4D4D;
+        --subtono-1: #2F2F2F;
         --subtono-2: #808080;
 
         /*Fondos y bordes internos contenedores*/
@@ -211,8 +211,8 @@
       [data-theme="oscuro"] {
         --bg-inapp: #000000;
         --color-texto: #FFFFFF;
-        --color-destacado: #F8B76F;
-        --subtono-1: #e2e2e2;
+        --color-destacado: #FFFFFF;
+        --subtono-1: #212121;
         --subtono-2: #9c9c9c;
         
         /*Fondos y bordes internos contenedores*/
@@ -701,6 +701,21 @@
         display: block;
       }
 
+      /* --- ÍCONO TEÑIDO CON EL COLOR DEL TEMA ---
+       Convierte el ícono (sea el color que sea originalmente) en una silueta
+       sólida pintada con --color-destacado, usando su propia imagen como máscara. */
+      .atomo-icono.icono-color-tema {
+        background-color: var(--color-destacado);
+        -webkit-mask-image: var(--icono-url);
+        mask-image: var(--icono-url);
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+      }
+
       /* Tamaños de Íconos */
       .icon-sm {
         width: 4vw;
@@ -1012,24 +1027,23 @@
        COMPONENTE DE CAJA DE PREMIO
        ========================================= */
 
+      /* Sombra compartida por los 3 tipos de deal (deal-img, deal-html y html-libre).
+         Reproduce las dos "Drop shadow" del Figma "Deal Img Box shadow".
+         Cambia este valor y se actualiza la sombra de los 3 deals a la vez. */
+      :root {
+        --sombra-deal:
+          2px 1px 2px 1px rgba(112, 112, 112, 0.05),
+          4px 4px 20px 2px rgba(40, 40, 40, 0.15);
+      }
+
       /* Nueva Molécula: Añade el estilo visual del premio sobre la caja de imagen base */
       .org-caja-deal {
-        background-color: rgba(255, 255, 255, 0.2); 
-        border: 1px solid #FFFFFF; 
-        /* Sombras idénticas a tu código original */
-        -webkit-box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
-        box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
-      }
-
-      [data-theme="pro"] .org-caja-deal{
-
-        background-color: rgba(29, 29, 29, 0.94);
-        border: transparent!important;
-      }
-
-      [data-theme="pro-black"] .org-caja-deal {
-        background-color: #FBFBFB;
-        border: transparent!important;
+        /* Fondo: subtono 1 del tema activo. Sin borde. */
+        background-color: var(--subtono-1);
+        border: none;
+        /* Sombras del Figma "Deal Img Box shadow" */
+        -webkit-box-shadow: var(--sombra-deal);
+        box-shadow: var(--sombra-deal);
       }
 
 
@@ -1128,12 +1142,13 @@
 .org-caja-deal-html {
   width: 100%;
   background-color: transparent;
-  border-radius: 4vw; 
+  border-radius: 4vw;
   overflow: hidden; /* Crucial: Evita que el banner cuadrado rompa las esquinas redondeadas */
   display: flex;
   flex-direction: column;
-  -webkit-box-shadow: 5px 5px 19px 0px rgba(0,0,0,0.4); 
-  box-shadow: 5px 5px 19px 0px rgba(0,0,0,0.4);
+  /* Sombras del Figma "Deal Img Box shadow" */
+  -webkit-box-shadow: var(--sombra-deal);
+  box-shadow: var(--sombra-deal);
 
 }
 
@@ -1165,15 +1180,8 @@
   flex-direction: row;
   align-items: center; /* Centra verticalmente ambos lados */
   padding: 6vw 5vw; /* Espacio interior para que no quede pegado a los bordes */
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-[data-theme="pro"] .mol-fila-precios {
-  background-color: rgba(29, 29, 29, 0.94);
-}
-
-[data-theme="pro-black"] .mol-fila-precios {
-  background-color: #FBFBFB;
+  /* Fondo: subtono 1 del tema activo */
+  background-color: var(--subtono-1);
 }
 
 /* 4. COLUMNA IZQUIERDA (Precios) */
@@ -1224,27 +1232,18 @@
   gap: 4vw;
   padding: 6vw 5vw; /* Padding interno por defecto: separa imagen y texto del borde */
   border-radius: 4vw; /* Mismo radio que tenía .img-estatica-sm */
-  background-color: rgba(255, 255, 255, 0.2);
-  border: 1px solid #FFFFFF;
-  /* Sombras idénticas a tu código original */
-  -webkit-box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
-        box-shadow: 4px 4px 11px 0px rgba(0,0,0,0.20), 1px 1px 7px 0px rgba(0,0,0,0.1);
+  /* Fondo: subtono 1 del tema activo. Sin borde. */
+  background-color: var(--subtono-1);
+  border: none;
+  /* Sombras del Figma "Deal Img Box shadow" */
+  -webkit-box-shadow: var(--sombra-deal);
+        box-shadow: var(--sombra-deal);
 
   /* Crecimiento controlado: si el copy es más largo, el contenedor puede crecer
      hasta un 5% más de su alto nominal; pasado ese límite, recorta el contenido. */
   min-height: var(--alto-nominal);
   max-height: calc(var(--alto-nominal) * 1.05);
   overflow: hidden;
-}
-
-[data-theme="pro"] .org-caja-html-libre {
-  background-color: rgba(29, 29, 29, 0.94);
-  border: transparent !important;
-}
-
-[data-theme="pro-black"] .org-caja-html-libre {
-  background-color: #FBFBFB;
-  border: transparent !important;
 }
 
 
@@ -1377,9 +1376,9 @@
   /* =========================================
      VARIABLES EDITABLES DESDE AQUÍ 
      ========================================= */
-  --ruleta-color-fondo: var(--fondo-contenedor);
-  --ruleta-transparencia-fondo: var(--cantidad-transparencia); /* Ajusta de 0 (invisible) a 1 (sólido) */
-  --ruleta-color-borde: var(--border-contenedor);      /* Cambia el color del borde exterior */
+  --ruleta-color-fondo: var(--subtono-1);
+  --ruleta-transparencia-fondo: 1; /* Ajusta de 0 (invisible) a 1 (sólido) */
+  --ruleta-color-borde: transparent;      /* Cambia el color del borde exterior */
   --ruleta-color-centro: var(--color-destacado);
   
   width: 100%;
@@ -1438,7 +1437,7 @@
 /* Anclajes geométricos basados en porcentajes exactos */
 .premio-top    { top: 10%; left: 50%; transform: translateX(-50%); }
 .premio-left   { left: 10%; top: 50%; transform: translateY(-50%); }
-.premio-right  { right: 10%; top: 50%; transform: translateY(-50%); }
+.premio-right  { right: 6%; top: 50%; transform: translateY(-50%); }
 .premio-bottom { bottom: 10%; left: 50%; transform: translateX(-50%); }
 
 /* Contenedor flotante para el logo en el eje central */
@@ -1511,7 +1510,7 @@
   <body data-theme="neon">
 
 
-    <div class="contenedorfondo-flex inapp-center">
+    <div class="contenedorfondo-flex inapp-full-screen">
       <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
 
       <div class="contenedorinapp-flex" style="--bg-image: url('URL-IMAGEN-FONDO');">
@@ -1523,65 +1522,132 @@
           
           <div class="contenedor-padding-centrado gap-lg">
 
-            <div class="text-group gap-md">
+            <div class="text-group gap-md" id="gira-ruleta-header">
    
-               <!--TAG O PILDORA-->
-               <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a04bb1698846c0083f563fa/original.png?1778694933" class="pildora-tag-img" alt="Exclusivo Pro">
+               <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a5fa754d985e50088052cbb/original.png?1784653652" class="pildora-tag-img" alt="Exclusivo Pro">
 
-                <!--TEXTO GROUP-->
-
-               <div class="text-group align-center">
-
-                 <span class="text-h3 regular">¡Hoy es tu día de suerte!</span>
-
-                 <!-- Texto que se ve ANTES de raspar. Edita aquí el mensaje inicial -->
-                 <span class="text-h2 bold text-destacado texto-antes-de-raspar">Raspa y gana</span>
-
-                 <!-- Texto que aparece DESPUÉS de raspar (reemplaza al de arriba). Edita aquí el mensaje de premio -->
-                 <span class="text-h2 bold text-destacado texto-despues-de-raspar" style="display: none;">¡Ganaste!</span>
+                <div class="text-group align-center">
+                 
+                 <span class="text-h2 medium">Gira y gana</span>
+                 
     
                </div>
 
              </div>
 
-            <!-- Contenedor del Elemento Raspable Interactiva -->
+            <div id="container-rosca" class="ruleta-container"> 
+               
+               <div class="ruleta-pointer">
+                  <svg width="81" height="73" viewBox="0 0 81 73" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M48.5976 67.9237C44.9916 74.1694 35.9767 74.1694 32.3707 67.9237L1.26926 14.0544C-2.3367 7.80863 2.17076 0.00150313 9.3827 0.00150376L71.5857 0.0015092C78.7976 0.00150983 83.305 7.80866 79.6991 14.0544L48.5976 67.9237Z" fill="#FDE127" style="fill:var(--color-destacado);fill-opacity:1;"/></svg>
+               </div>
 
-                <div class="scratch-card-container"> 
-                   <div class="prize-layer gap-xs">
-
-                    <div class="img-estatica-sm org-caja-deal">
-
-                      <!--LOGO ALIEADO-->
-        
-                       <div class="atomo-logo-flotante">
-
-                          <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a077fe38dcee50083835e76/original.jpg?1778876386">
+               <div id="rosca" class="ruleta-wheel">
                   
-                      </div>
+                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="49.5" fill="var(--ruleta-color-fondo)" fill-opacity="var(--ruleta-transparencia-fondo)" stroke="var(--ruleta-color-borde)" stroke-width="0.4"/>
+                    
+                    <line x1="17.5" y1="17.5" x2="82.5" y2="82.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="0.6"/>
+                    <line x1="17.5" y1="82.5" x2="82.5" y2="17.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="0.6"/>
+                    
+                    <circle cx="50" cy="50" r="5" fill="var(--ruleta-color-centro)"/>
 
-                      <!--IMAGEN PREMIO-->
+                  </svg>
 
-                     <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a07801f416a3c0081793369/original.png?1778876446"/>
-
+                  <!--LOGO CENTRAL (opcional, para automatizaciones)-->
+                  <!--Para OCULTARLO: cambiar style="display: flex;" por style="display: none;"-->
+                  <div class="ruleta-centro-logo" style="display: none;">
+                     <img src="URL-LOGO-CENTRAL" alt="Logo">
                   </div>
-                   
-                      <!--CTA-->
-                    <div class="atomo-caja-cta">
-                        <a class="cta-base cta-default" href="https://www.youtube.com/watch?v=SWOz-kIwDuU" onclick="brazeBridge.logClick('0');brazeBridge.closeMessage();"> 
-      
-                           <span class="txt-gradiente">Lo quiero</span> 
-    
-                        </a>
-                    </div>
 
-                   </div> 
-                   <canvas id="scratch-canvas"></canvas>
+                  <div class="premio-ruleta premio-top">
+                     <div class="mol-columna-icono">
+                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f50e93c0083934ec9/original.svg?1781907983');" role="img" aria-label="Descuento"></span>
+                        <span class="text-body2 medium">5% OFF</span>
+                     </div>
+                  </div>
+
+                  <div class="premio-ruleta premio-left">
+                     <div class="mol-columna-icono">
+                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f50e93c0083934ec9/original.svg?1781907983');" role="img" aria-label="Descuento"></span>
+                        <span class="text-body2 medium">25% OFF</span>
+                     </div>
+                  </div>
+
+                  <div class="premio-ruleta premio-right">
+                      <div class="mol-columna-icono">
+                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f30b624008198b882/original.svg?1781907983');" role="img" aria-label="Emoji"></span>
+                        <span class="text-body2 medium">White people tacos a $24.9</span>
+                     </div>
+                  </div>
+
+                  <div class="premio-ruleta premio-bottom">
+                     <div class="mol-columna-icono">
+                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f80efa30083cf0c20/original.svg?1781907983');" role="img" aria-label="Emoji"></span>
+                        <span class="text-body2 medium">Vuelve a participar</span>
+                     </div>
+                  </div>
+
+               </div>
+            </div>
+
+            <div class="mol-footer" id="girar-ruleta-footer">
+              <div class="atomo-caja-cta">
+                <a class="cta-base cta-default" href="javascript:void(0);" onclick="girarRuleta();"> 
+                  <span class="txt-gradiente">¡Haz tu jugada!</span> 
+                </a>
+              </div>
+
+              <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
+            </div>
+
+            <div class="pantalla-resultado-ruleta" id="pantalla-resultado-ruleta">
+              
+              <div class="contenido-resultado-ruleta">
+
+                <div class="text-group gap-md">
+   
+               <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35d33040eca40083a37442/original.svg?1781912368" class="pildora-tag-img" alt="Exclusivo Pro">
+
+                <div class="text-group align-center">
+                 
+                 <span class="text-h2 medium">¡Ganaste!</span>
+                 
+    
+               </div>
+
+             </div>
+
+                <div class="img-estatica-sm org-caja-deal">
+
+                  <div class="atomo-logo-flotante">
+                    <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a077fe38dcee50083835e76/original.jpg?1778876386">
+                  </div>
+
+                  <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a394a61782c3c00b963013a/original.png?1782139488"/>
+
+                </div>
+              </div>
+
+              <div class="mol-footer">
+
+                <!--CTA-->
+                <div class="atomo-caja-cta">
+                  <a class="cta-base cta-default" href="#" onclick="brazeBridge.logClick('0');brazeBridge.closeMessage();"> 
+      
+                    <span class="txt-gradiente">Quiero mi premio</span> 
+    
+                  </a>
                 </div>
 
-            <!-- Legales -->
-            <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
+                <!--LEGALES-->
 
-</div>
+                <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
+  
+              </div>
+
+            </div>
+
+            </div>  
        
            
 
