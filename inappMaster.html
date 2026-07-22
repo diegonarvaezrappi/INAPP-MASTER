@@ -425,14 +425,43 @@
 
       /*Pildora o tag*/
     .pildora-tag-img {
-        max-height: 9vw; 
-        max-width: 80vw; 
+        max-height: 9vw;
+        max-width: 80vw;
         width: auto;
         height: auto;
         display: block;
         /* Nuevas reglas para protegerla en Flexbox */
         flex-shrink: 0;
         align-self: center; /* Centra la imagen y evita que se estire a los lados */
+    }
+
+    /* =========================================
+       SLOT REUTILIZABLE: TAG FLOTANTE SOBRE LA TARJETA
+       ========================================= */
+    /* Envuelve la tarjeta principal (.contenedorinapp-flex) para que el tag pueda
+       posicionarse fuera de ella sin quedar recortado por su overflow:hidden.
+       Forma parte del shell base: se genera siempre, para cualquier campana. */
+    .contenedor-tag-flotante {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Slot vacio por defecto: si ninguna campana lo usa, no ocupa espacio
+       ni afecta el layout de la tarjeta ni de otros departamentos. */
+    .tag-flotante-slot:empty {
+        display: none;
+    }
+
+    /* Cualquier elemento que la automatizacion inyecte aqui queda centrado
+       y a caballo entre el borde superior de la tarjeta y el fondo. */
+    .tag-flotante-slot > * {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
     }
 
     /*Sellos*/
@@ -1510,8 +1539,14 @@
   <body data-theme="neon">
 
 
-    <div class="contenedorfondo-flex inapp-full-screen">
+    <div class="contenedorfondo-flex inapp-center">
       <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
+
+      <div class="contenedor-tag-flotante">
+
+        <div class="tag-flotante-slot" id="tag-flotante-slot">
+          <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a5fa754d985e50088052cbb/original.png?1784653652" class="pildora-tag-img" alt="Exclusivo Pro">
+        </div>
 
       <div class="contenedorinapp-flex" style="--bg-image: url('URL-IMAGEN-FONDO');">
 
@@ -1519,139 +1554,27 @@
 
         <div class="cintillo"></div>
 
-          
+
           <div class="contenedor-padding-centrado gap-lg">
 
-            <div class="text-group gap-md" id="gira-ruleta-header">
-   
-               <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a5fa754d985e50088052cbb/original.png?1784653652" class="pildora-tag-img" alt="Exclusivo Pro">
 
-                <div class="text-group align-center">
-                 
-                 <span class="text-h2 medium">Gira y gana</span>
-                 
-    
-               </div>
+            <div class="text-group gap-md">
+                   
 
-             </div>
-
-            <div id="container-rosca" class="ruleta-container"> 
+               <h1 class="text-h1 align-center bold" >Hello there</h1>
                
-               <div class="ruleta-pointer">
-                  <svg width="81" height="73" viewBox="0 0 81 73" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M48.5976 67.9237C44.9916 74.1694 35.9767 74.1694 32.3707 67.9237L1.26926 14.0544C-2.3367 7.80863 2.17076 0.00150313 9.3827 0.00150376L71.5857 0.0015092C78.7976 0.00150983 83.305 7.80866 79.6991 14.0544L48.5976 67.9237Z" fill="#FDE127" style="fill:var(--color-destacado);fill-opacity:1;"/></svg>
-               </div>
-
-               <div id="rosca" class="ruleta-wheel">
-                  
-                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="49.5" fill="var(--ruleta-color-fondo)" fill-opacity="var(--ruleta-transparencia-fondo)" stroke="var(--ruleta-color-borde)" stroke-width="0.4"/>
-                    
-                    <line x1="17.5" y1="17.5" x2="82.5" y2="82.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="0.6"/>
-                    <line x1="17.5" y1="82.5" x2="82.5" y2="17.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="0.6"/>
-                    
-                    <circle cx="50" cy="50" r="5" fill="var(--ruleta-color-centro)"/>
-
-                  </svg>
-
-                  <!--LOGO CENTRAL (opcional, para automatizaciones)-->
-                  <!--Para OCULTARLO: cambiar style="display: flex;" por style="display: none;"-->
-                  <div class="ruleta-centro-logo" style="display: none;">
-                     <img src="URL-LOGO-CENTRAL" alt="Logo">
-                  </div>
-
-                  <div class="premio-ruleta premio-top">
-                     <div class="mol-columna-icono">
-                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f50e93c0083934ec9/original.svg?1781907983');" role="img" aria-label="Descuento"></span>
-                        <span class="text-body2 medium">5% OFF</span>
-                     </div>
-                  </div>
-
-                  <div class="premio-ruleta premio-left">
-                     <div class="mol-columna-icono">
-                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f50e93c0083934ec9/original.svg?1781907983');" role="img" aria-label="Descuento"></span>
-                        <span class="text-body2 medium">25% OFF</span>
-                     </div>
-                  </div>
-
-                  <div class="premio-ruleta premio-right">
-                      <div class="mol-columna-icono">
-                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f30b624008198b882/original.svg?1781907983');" role="img" aria-label="Emoji"></span>
-                        <span class="text-body2 medium">White people tacos a $24.9</span>
-                     </div>
-                  </div>
-
-                  <div class="premio-ruleta premio-bottom">
-                     <div class="mol-columna-icono">
-                        <span class="atomo-icono icon-lg icono-color-tema" style="--icono-url: url('https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35c20f80efa30083cf0c20/original.svg?1781907983');" role="img" aria-label="Emoji"></span>
-                        <span class="text-body2 medium">Vuelve a participar</span>
-                     </div>
-                  </div>
-
-               </div>
-            </div>
-
-            <div class="mol-footer" id="girar-ruleta-footer">
-              <div class="atomo-caja-cta">
-                <a class="cta-base cta-default" href="javascript:void(0);" onclick="girarRuleta();"> 
-                  <span class="txt-gradiente">¡Haz tu jugada!</span> 
-                </a>
-              </div>
-
-              <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
-            </div>
-
-            <div class="pantalla-resultado-ruleta" id="pantalla-resultado-ruleta">
-              
-              <div class="contenido-resultado-ruleta">
-
-                <div class="text-group gap-md">
-   
-               <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/6a35d33040eca40083a37442/original.svg?1781912368" class="pildora-tag-img" alt="Exclusivo Pro">
-
-                <div class="text-group align-center">
-                 
-                 <span class="text-h2 medium">¡Ganaste!</span>
-                 
-    
-               </div>
-
-             </div>
-
-                <div class="img-estatica-sm org-caja-deal">
-
-                  <div class="atomo-logo-flotante">
-                    <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a077fe38dcee50083835e76/original.jpg?1778876386">
-                  </div>
-
-                  <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a394a61782c3c00b963013a/original.png?1782139488"/>
-
-                </div>
-              </div>
-
-              <div class="mol-footer">
-
-                <!--CTA-->
-                <div class="atomo-caja-cta">
-                  <a class="cta-base cta-default" href="#" onclick="brazeBridge.logClick('0');brazeBridge.closeMessage();"> 
-      
-                    <span class="txt-gradiente">Quiero mi premio</span> 
-    
-                  </a>
-                </div>
-
-                <!--LEGALES-->
-
-                <span class="text-legal align-center"> Aplican términos y condiciones. Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones.Aplican términos y condiciones. Aplican términos y condiciones.Aplican térm </span>
-  
-              </div>
 
             </div>
+
+            
 
             </div>  
        
            
 
         </div>
+
+      </div>
       <a href="#" class="close" onclick="brazeBridge.closeMessage()"></a>
     </div>
 
@@ -1818,7 +1741,7 @@
 });
 
 function girarRuleta() {
-        const headerRosca = document.getElementById("gira-ruleta-header");
+        const tagFlotante = document.getElementById("tag-flotante-slot");
         const pantallaResultado = document.getElementById("pantalla-resultado-ruleta");
         const containerRosca = document.getElementById("container-rosca");
         const titulo = document.getElementById("top-container");
@@ -1903,7 +1826,7 @@ function girarRuleta() {
             containerRosca.style.setProperty('display', 'none', 'important'); 
           }
           if (footerRosca) footerRosca.style.display = "none";
-          if (headerRosca) headerRosca.style.display = "none";
+          if (tagFlotante) tagFlotante.style.display = "none";
           
           if (pantallaResultado) {
             pantallaResultado.style.display = "flex";
