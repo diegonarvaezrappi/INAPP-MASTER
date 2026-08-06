@@ -425,10 +425,9 @@
 
       /*Pildora o tag*/
     .pildora-tag-img {
-        max-height: 9vw;
+        height: 11vw;
         max-width: 80vw;
         width: auto;
-        height: auto;
         display: block;
         /* Nuevas reglas para protegerla en Flexbox */
         flex-shrink: 0;
@@ -466,10 +465,9 @@
 
     /*Sellos*/
     .sellos-img {
-        max-height: 10vw; 
+        height: 12vw; 
         max-width: 80vw; 
         width: auto;
-        height: auto;
         display: block;
         /* Nuevas reglas para protegerla en Flexbox */
         flex-shrink: 0;
@@ -515,9 +513,7 @@
 /* Comportamiento de los elementos hijos dentro de este nuevo contenedor */
 .contenedor-padding-izquierda .atomo-logo-wrapper,
 .contenedor-padding-izquierda .logo-panoramico,
-.contenedor-padding-izquierda .logo-cuadrado,
-.contenedor-padding-izquierda .mol-fila-icono-centrada
-.conte {
+.contenedor-padding-izquierda .logo-cuadrado {
   justify-content: flex-start !important;
   width: fit-content;
 }
@@ -543,6 +539,14 @@
 
 .sin-padding-bottom {
   padding-bottom: 0 !important;
+}
+
+.con-padding-bottom {
+  padding-bottom: 5vw;
+}
+
+.con-padding-top {
+  padding-top: 5vw;
 }
 
 /* =========================================
@@ -769,28 +773,32 @@
       /* --- LAS MOLÉCULAS DE LAYOUT ---
        Contenedores para mezclar Átomos de Texto y Átomos de Íconos */
       /* Fila: Para alinear un ícono al lado de un texto (Ideal para listas o bullets) */
-      .mol-fila-icono-izquierda {
+      /* Fila ícono + texto. Antes existían variantes -izquierda/-centrada;
+         ahora es una sola molécula: la alineación la decide el contenedor
+         que la envuelve (contenedor-padding-centrado / -izquierda), no una
+         clase de variante propia. */
+      .mol-fila-icono {
         display: flex;
         flex-direction: row;
         align-items: center;
-        /* Centra el ícono con el texto verticalmente */
-        justify-content: flex-start;
-        /* Alinea hacia la izquierda por defecto */
         gap: 3vw;
-        /* Espacio respirable entre el ícono y el texto */
       }
 
+      /* Modificador: ícono anclado arriba en vez de centrado con el texto.
+         Útil cuando el texto tiene varias líneas y el ícono no debe crecer/centrarse con él. */
+      .mol-fila-icono.icono-arriba {
+        align-items: flex-start;
+      }
 
-      .mol-fila-icono-centrada {
-         display: flex; /* Crucial para que icono y texto estén en la misma fila */
-         flex-direction: row;
-         align-items: center;
-         gap: 3vw; /* Espacio entre el icono y el texto solicitado por el cliente */
-         width: fit-content; 
-         margin-left: auto;
-         margin-right: auto;
-         justify-content: flex-start; 
-       }
+      .contenedor-padding-centrado .mol-fila-icono {
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .contenedor-padding-izquierda .mol-fila-icono {
+        width: fit-content;
+      }
 
       /* Columna: Para apilar un ícono gigante y un texto debajo (Ideal para mensajes de éxito/error) */
       .mol-columna-icono {
@@ -1110,8 +1118,7 @@
 /* Cuando el contenedor sea items-start, forzamos el contenido interno de los logos */
 .items-start .atomo-logo-wrapper,
 .items-start .logo-panoramico,
-.items-start .logo-cuadrado,
-.items-start .mol-fila-icono-centrada {
+.items-start .logo-cuadrado {
   justify-content: flex-start !important;
   width: fit-content; /* Para que no fuerce un ancho de 50vw si el logo es más pequeño */
 }
@@ -1136,8 +1143,7 @@
   align-items: center; 
 }
 
-.items-center .atomo-logo-wrapper,
-.items-center .mol-fila-icono-centrada {
+.items-center .atomo-logo-wrapper {
   justify-content: center;
 }
 
@@ -1145,6 +1151,12 @@
 .items-center [class^="img-auto-"] {
   margin-left: auto;
   margin-right: auto;
+}
+
+/* 4. Invierte el orden de los hijos en cualquier contenedor flex en fila
+      (ej. mol-fila-icono: el ícono pasa de la izquierda a la derecha). */
+.invertir-orden {
+  flex-direction: row-reverse;
 }
 
 /* =========================================
@@ -1227,6 +1239,13 @@
 .text-tachado {
   text-decoration: line-through;
   color: var(--color-texto);
+}
+
+.text-resaltado {
+  background-color: var(--color-texto);
+  color: var(--subtono-1);
+  padding: 0 3vw;
+  border-radius: 2vw;
 }
 
 /* 6. COLUMNA DERECHA (Nombre del producto con línea divisoria) */
@@ -1442,20 +1461,6 @@
   z-index: 3;
 }
 
-.premio-ruleta .mol-fila-icono-centrada{
-
-  gap:1vw;
-
-}
-
-/* Limitar el ancho máximo del texto únicamente dentro de la ruleta */
-.premio-ruleta .mol-fila-icono-centrada span {
-  max-width: 20vw !important;    /* Controla qué tan ancho puede ser el bloque de texto por sí solo */
-  white-space: normal !important; /* Fuerza los saltos de línea automáticos cuando el texto toca el límite */
-  display: block;
-}
-
-
 /* Limitar el ancho máximo del texto únicamente dentro de la ruleta */
 .premio-ruleta .mol-columna-icono span {
   max-width: 25vw !important;    /* Controla qué tan ancho puede ser el bloque de texto por sí solo */
@@ -1531,6 +1536,24 @@
   /* Reducido a 0.04s para soportar la velocidad inicial de la ruleta */
   animation: oscilacion-pointer 0.04s ease-out;
 }
+
+
+.inner-container {
+  padding: 4vw 4vw;
+  border-radius: 3vw 3vw 3vw 3vw;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.inner-container.subtono-1 {
+  background-color: var(--subtono-1);
+}
+
+
+.inner-container.subtono-2 {
+  background-color: var(--subtono-2);
+}
+
+
       
     </style>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
@@ -1545,30 +1568,57 @@
       <div class="contenedor-tag-flotante">
 
         <div class="tag-flotante-slot" id="tag-flotante-slot">
-          <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a5fa754d985e50088052cbb/original.png?1784653652" class="pildora-tag-img" alt="Exclusivo Pro">
+          <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a04bb1698846c0083f563fa/original.png?1778694933" class="pildora-tag-img" alt="Exclusivo Pro">
         </div>
 
-      <div class="contenedorinapp-flex" style="--bg-image: url('URL-IMAGEN-FONDO');">
+
+
+      <div class="contenedorinapp-flex con-padding-top" style="--bg-image: url('URL-IMAGEN-FONDO');">
 
         <div class="overlay-base overlay-none"></div>
 
         <div class="cintillo"></div>
 
 
-          <div class="contenedor-padding-centrado gap-lg">
+          <div class="contenedor-no-padding gap-lg">
 
-
-            <div class="text-group gap-md">
-                   
-
-               <h1 class="text-h1 align-center bold" >Hello there</h1>
-               
+              
+            <div class="img-auto-full">
+                
+              <img src="https://content.nationalgeographic.com.es/medio/2025/07/23/1920px-llamalyingdown_00000000_e5d94c65_250723131543_1280x740.webp">
 
             </div>
 
-            
+            </div>
 
-            </div>  
+
+            <div class="contenedor-padding-centrado gap-sm">
+
+                <div class="text-group gap-sm">
+                  <h1 class="text-h2 bold align-center"><span class="text-resaltado">Hello</span></h1>
+
+                <h1 class="text-h1 bold align-center">There</h1>
+                </div>
+
+
+                <div class="mol-fila-icono icono-arriba inner-container subtono-1">
+
+    <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/69cd8b147369750063681a42/original.svg?1775078164" class="atomo-icono icon-md" alt="Check">
+
+    <p class="text-body1 align-left regular">Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido.</p>
+     
+</div>
+
+
+<div class="mol-fila-icono invertir-orden inner-container subtono-2">
+
+    <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/69cd8b147369750063681a42/original.svg?1775078164" class="atomo-icono icon-md" alt="Check">
+
+    <p class="text-body1 align-left regular">Envío gratis en tu primer pedido.</p>
+     
+</div>
+              
+            </div>
        
            
 
