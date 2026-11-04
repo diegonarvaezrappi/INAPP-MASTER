@@ -764,7 +764,8 @@ swiper-slide.bundle-slide[data-slide-tipo="logos"][data-theme]
 - **Paginación:** colores editables en `.bundle-swiper` con `--bundle-paginacion-fondo`, `--bundle-bullet`, `--bundle-bullet-activo`.
 - **Animación:** al activarse cada slide, `.bundle-anim-1/2/3` entran escalonados (0.1s / 0.3s / 0.5s).
 - **N slides:** el script cuenta los slides que deje Liquid; con 1 slide desactiva autoplay y swipe, con 2 usa `rewind`, con 3+ usa `loop`.
-- **Requiere:** Swiper 11 (CSS en `<head>` y JS) + el `<script>` "SCRIPT BUNDLE BOTTOM" del `inappMaster.html`.
+- **Requiere:** Swiper 11 (CSS en `<head>` y JS) + el `<script>` "SCRIPT BUNDLE BOTTOM" del `inappMaster.html` (es un `<script>` propio, separado del de raspa/ruleta, que empieza con el marcador JS `/*SCRIPT BUNDLE BOTTOM*/`; se copia completo).
+- **Estructura de textos uniforme:** en ambos tipos, todas las líneas de texto van dentro de un único `.text-group` en `.bundle-slide-contenido` (una línea = un `<span class="text-* peso align-left [text-destacado]">`).
 
 #### 9.3.1 Receta de ensamblaje (para el agente generador)
 
