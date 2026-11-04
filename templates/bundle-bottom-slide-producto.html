@@ -1,0 +1,54 @@
+<!--
+  SLIDE BUNDLE BOTTOM · TIPO "producto"
+  Imagen de producto fija anclada abajo a la derecha.
+  Va dentro de .bundle-swiper > .swiper-wrapper (templates/bundle-bottom.html).
+
+  Props:
+    - data-theme: tema del slide (fondo y colores de texto)
+    - .bundle-slide-img: --img-ancho / --img-right / --img-bottom (inline)
+    - Tag (.atomo-tag-borde), textos, CTA y legales: opcionales/editables
+
+  Variantes opcionales dentro de .bundle-slide-contenido:
+    - Texto + logo en linea:
+        <div class="mol-fila-icono gap-xs">
+          <span class="text-h3 medium align-left text-destacado">para usar en</span>
+          <img class="bundle-logo-inline" src="URL-LOGO" alt="Logo">
+        </div>
+    - CTA + pildora lateral (imagen con la misma altura que el CTA):
+        <div class="mol-fila-icono gap-xs bundle-anim-3">
+          <a href="#" onclick="brazeBridge.logClick('0');" style="text-decoration: none;">
+            <div class="cta-base cta-verde bundle-cta">Pide ahora</div>
+          </a>
+          <img class="bundle-pildora-cta" src="URL-PILDORA" alt="">
+        </div>
+-->
+<div class="swiper-slide bundle-slide" data-slide-tipo="producto" data-theme="neon">
+
+  <!--IMAGEN PRODUCTO-->
+  <img class="bundle-slide-img" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6abacc65c5cb6700869dfe08/original.png?1790626916" alt="" style="--img-ancho: 54vw; --img-right: -0.5vw; --img-bottom: 8.8vw;">
+
+  <div class="bundle-slide-contenido">
+
+    <!--TAG-->
+    <span class="bundle-anim-1">
+      <span class="atomo-tag-borde">¡Bienvenido a Rappi!</span>
+    </span>
+
+    <!--TEXTOS-->
+    <div class="text-group bundle-anim-2">
+      <span class="text-h4 medium align-left">Combos irresistibles desde</span>
+      <span class="text-h1 bold align-left text-destacado">S/10.90</span>
+    </div>
+
+    <!--CTA-->
+    <a class="bundle-anim-3" href="#" onclick="brazeBridge.logClick('0');" style="text-decoration: none;">
+      <div class="cta-base cta-blanco bundle-cta">
+        <span class="txt-gradiente">Pide ahora</span>
+      </div>
+    </a>
+
+    <!--LEGALES-->
+    <span class="text-legal regular align-left bundle-legal">Aplican términos y condiciones: https://promos.rappi.com/peru/promociones. Válido hasta agotar stock de 500 unidades. Imágenes referenciales.</span>
+
+  </div>
+</div>

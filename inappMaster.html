@@ -423,6 +423,45 @@
         z-index: 9999; /* Línea añadida: Asegura que la 'X' siempre flote al frente */
       }
 
+      /* Bundle bottom: sheet pegado abajo, sin fondo propio (cada slide pinta
+         el suyo) y recortado con una ola en el borde superior.
+         Se usa junto al template templates/bundle-bottom.html */
+      .inapp-bundle-bottom {
+        justify-content: flex-end;
+      }
+
+      .inapp-bundle-bottom .contenedorinapp-flex {
+        width: 100vw;
+        height: auto;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        /* Ola: sube hacia la izquierda (pico ~20% del ancho) y baja hacia la derecha */
+        -webkit-mask-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M 0,6 C 35,-12 55,18 100,25.5 L 100,100 L 0,100 Z' fill='black'/%3E%3C/svg%3E");
+        -webkit-mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M 0,6 C 35,-12 55,18 100,25.5 L 100,100 L 0,100 Z' fill='black'/%3E%3C/svg%3E");
+        mask-size: 100% 100%;
+        mask-repeat: no-repeat;
+      }
+
+      /* La ola recortaría el cintillo: no se usa en este layout */
+      .inapp-bundle-bottom .cintillo {
+        display: none !important;
+      }
+
+      /* La X se monta sobre la curva de la ola (8.8vw desde el borde superior
+         de la tarjeta): margin-bottom negativo = alto de la X + 8.8vw */
+      .inapp-bundle-bottom .close {
+        order: -1;
+        align-self: flex-end;
+        width: 8.2vw;
+        height: 8.2vw;
+        margin-right: 5.4vw;
+        margin-bottom: -17vw;
+        background-color: rgba(99, 99, 99, 0.85);
+      }
+
       /*Pildora o tag*/
     .pildora-tag-img {
         height: 11vw;
@@ -1538,6 +1577,187 @@
 }
 
 
+/* =========================================
+   ESTILOS ESPECÍFICOS: BUNDLE BOTTOM (carrusel)
+   ========================================= */
+/* Requiere layout .inapp-bundle-bottom. Cada .bundle-slide lleva su propio
+   data-theme: el fondo y los textos salen de las variables de ese tema. */
+.bundle-swiper {
+  width: 100%;
+  height: auto;
+  /* Paginación: cambia aquí los colores de la pastilla y los bullets */
+  --bundle-paginacion-fondo: rgba(255, 255, 255, 0.6);
+  --bundle-bullet: #FFFFFF;
+  --bundle-bullet-activo: #FE3F23;
+}
+
+/* flex-start (no "stretch"): cada slide mide su propio contenido */
+.bundle-swiper .swiper-wrapper {
+  align-items: flex-start !important;
+}
+
+.bundle-slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto !important;
+  box-sizing: border-box;
+  background: var(--bg-inapp);
+}
+
+/* Pastilla de paginación arriba a la izquierda, sobre la ola */
+.bundle-swiper .swiper-pagination.swiper-pagination-bullets.swiper-pagination-horizontal {
+  top: 9.2vw;
+  bottom: auto;
+  left: 0;
+  width: fit-content;
+  height: fit-content;
+  margin-left: 4.5vw;
+  padding: 2.45vw 0.55vw;
+  border-radius: 10vw;
+  line-height: 0;
+  background: var(--bundle-paginacion-fondo);
+  z-index: 10;
+}
+
+.bundle-swiper .swiper-pagination-bullet {
+  width: 2.6vw;
+  height: 2.6vw;
+  margin: 0 1.95vw !important;
+  background: var(--bundle-bullet);
+  opacity: 1;
+}
+
+.bundle-swiper .swiper-pagination-bullet-active {
+  background: var(--bundle-bullet-activo);
+}
+
+/* Imagen del producto anclada abajo a la derecha (por detrás del texto).
+   Posición y tamaño editables por slide con variables inline. */
+.bundle-slide-img {
+  position: absolute;
+  right: var(--img-right, 0vw);
+  bottom: var(--img-bottom, 0vw);
+  width: var(--img-ancho, 50vw);
+  height: auto;
+  z-index: 1;
+}
+
+/* Slide tipo "logos": logo circular que rota entre N marcas.
+   Los <img> se apilan; solo el .activo es visible. Al cambiar, el actual
+   sale hacia la izquierda (.saliendo) y el siguiente entra desde la derecha. */
+.bundle-logos-rotativos {
+  position: absolute;
+  right: var(--logos-right, 8vw);
+  bottom: var(--logos-bottom, 20vw);
+  width: var(--logos-ancho, 22.5vw);
+  aspect-ratio: 1 / 1;
+  z-index: 1;
+}
+
+.bundle-logo-rotativo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(15vw);
+  transition: none; /* reposiciona a la derecha sin que se vea */
+}
+
+.bundle-logo-rotativo.activo,
+.bundle-logo-rotativo.saliendo {
+  transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+.bundle-logo-rotativo.activo {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.bundle-logo-rotativo.saliendo {
+  opacity: 0;
+  transform: translateX(-15vw);
+}
+
+/* Contenido del slide alineado a la izquierda. El padding-top deja libre
+   la zona de la ola y la paginación. */
+.bundle-slide-contenido {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3.6vw;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--bundle-espacio-top, 24vw) 5vw 9vw 4.5vw;
+  text-align: left;
+}
+
+/* Tag con borde (texto, no imagen). Toma el color del tema del slide. */
+.atomo-tag-borde {
+  display: inline-block;
+  color: var(--color-destacado);
+  font-family: 'PP Object Sans Medium', sans-serif;
+  font-size: 4.1vw;
+  line-height: 5.1vw;
+  padding: 0.55vw 2.2vw;
+  border: 0.45vw solid var(--color-destacado);
+  border-radius: 10vw;
+  white-space: nowrap;
+}
+
+/* CTA compacto del carrusel (ancho fijo en lugar del 100% de .cta-base) */
+.bundle-cta {
+  width: 38vw;
+  height: 9.4vw;
+  padding: 0;
+  font-family: 'PP Object Sans Bold', sans-serif;
+}
+
+/* Imagen que acompaña al CTA en la misma fila (misma altura que el CTA) */
+.bundle-pildora-cta {
+  height: 9.4vw;
+  width: auto;
+  display: block;
+}
+
+/* Logo en línea con un texto (ej. "para usar en [Turbo]"), teñido de blanco */
+.bundle-logo-inline {
+  height: 6.2vw;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* Legales: ancho limitado para no pisar la imagen del producto */
+.bundle-legal {
+  width: 71vw;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Entrada escalonada de los módulos cada vez que un slide se activa */
+@keyframes bundleFadeUp {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.bundle-swiper .swiper-slide-active .bundle-anim-1,
+.bundle-swiper .swiper-slide-active .bundle-anim-2,
+.bundle-swiper .swiper-slide-active .bundle-anim-3 {
+  opacity: 0;
+  animation: bundleFadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.bundle-swiper .swiper-slide-active .bundle-anim-1 { animation-delay: 0.1s; }
+.bundle-swiper .swiper-slide-active .bundle-anim-2 { animation-delay: 0.3s; }
+.bundle-swiper .swiper-slide-active .bundle-anim-3 { animation-delay: 0.5s; }
+
+
 .inner-container {
   padding: 4vw 4vw;
   border-radius: 3vw 3vw 3vw 3vw;
@@ -1562,67 +1782,129 @@
   <body data-theme="neon">
 
 
-    <div class="contenedorfondo-flex inapp-center">
+    <!-- PREVIEW: template bundle-bottom (layout inapp-bundle-bottom) -->
+    <div class="contenedorfondo-flex inapp-bundle-bottom">
       <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
 
       <div class="contenedor-tag-flotante">
 
-        <div class="tag-flotante-slot" id="tag-flotante-slot">
-          <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a04bb1698846c0083f563fa/original.png?1778694933" class="pildora-tag-img" alt="Exclusivo Pro">
-        </div>
+        <div class="tag-flotante-slot" id="tag-flotante-slot"></div>
 
-
-
-      <div class="contenedorinapp-flex con-padding-top" style="--bg-image: url('URL-IMAGEN-FONDO');">
+      <div class="contenedorinapp-flex">
 
         <div class="overlay-base overlay-none"></div>
 
         <div class="cintillo"></div>
 
+        <!-- templates/bundle-bottom.html + slides (bundle-bottom-slide-*.html) -->
+        <div class="swiper bundle-swiper">
+          <div class="swiper-pagination"></div>
+          <div class="swiper-wrapper">
 
-          <div class="contenedor-no-padding gap-lg">
+            <!-- ===== SLIDE 1 · tipo producto ===== -->
+            <div class="swiper-slide bundle-slide" data-slide-tipo="producto" data-theme="neon">
 
-              
-            <div class="img-auto-full">
-                
-              <img src="https://content.nationalgeographic.com.es/medio/2025/07/23/1920px-llamalyingdown_00000000_e5d94c65_250723131543_1280x740.webp">
+              <!--IMAGEN PRODUCTO-->
+              <img class="bundle-slide-img" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6abacc65c5cb6700869dfe08/original.png?1790626916" alt="" style="--img-ancho: 54vw; --img-right: -0.5vw; --img-bottom: 8.8vw;">
 
-            </div>
+              <div class="bundle-slide-contenido">
 
-            </div>
+                <!--TAG-->
+                <span class="bundle-anim-1">
+                  <span class="atomo-tag-borde">¡Bienvenido a Rappi!</span>
+                </span>
 
-
-            <div class="contenedor-padding-centrado gap-sm">
-
-                <div class="text-group gap-sm">
-                  <h1 class="text-h2 bold align-center"><span class="text-resaltado">Hello</span></h1>
-
-                <h1 class="text-h1 bold align-center">There</h1>
+                <!--TEXTOS-->
+                <div class="text-group bundle-anim-2">
+                  <span class="text-h4 medium align-left">Combos irresistibles desde</span>
+                  <span class="text-h1 bold align-left text-destacado">S/10.90</span>
                 </div>
 
+                <!--CTA-->
+                <a class="bundle-anim-3" href="#" onclick="brazeBridge.logClick('0');" style="text-decoration: none;">
+                  <div class="cta-base cta-blanco bundle-cta">
+                    <span class="txt-gradiente">Pide ahora</span>
+                  </div>
+                </a>
 
-                <div class="mol-fila-icono icono-arriba inner-container subtono-1">
+                <!--LEGALES-->
+                <span class="text-legal regular align-left bundle-legal">Aplican términos y condiciones: https://promos.rappi.com/peru/promociones. Válido hasta agotar stock de 500 unidades. Imágenes referenciales.</span>
 
-    <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/69cd8b147369750063681a42/original.svg?1775078164" class="atomo-icono icon-md" alt="Check">
-
-    <p class="text-body1 align-left regular">Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido. Envío gratis en tu primer pedido.</p>
-     
-</div>
-
-
-<div class="mol-fila-icono invertir-orden inner-container subtono-2">
-
-    <img src="https://braze-images.com/appboy/communication/assets/svg_assets/files/69cd8b147369750063681a42/original.svg?1775078164" class="atomo-icono icon-md" alt="Check">
-
-    <p class="text-body1 align-left regular">Envío gratis en tu primer pedido.</p>
-     
-</div>
-              
+              </div>
             </div>
-       
-           
 
+            <!-- ===== SLIDE 2 · tipo producto (con logo en linea + pildora) ===== -->
+            <div class="swiper-slide bundle-slide" data-slide-tipo="producto" data-theme="turbo">
+
+              <!--IMAGEN PRODUCTO-->
+              <img class="bundle-slide-img" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bb8612acc0087c25432/original.png?1785170872" alt="" style="--img-ancho: 42.3vw; --img-right: 0vw; --img-bottom: 0vw;">
+
+              <div class="bundle-slide-contenido">
+
+                <!--TAG-->
+                <span class="bundle-anim-1">
+                  <span class="atomo-tag-borde">Regalo de Bienvenida</span>
+                </span>
+
+                <!--TEXTOS (titulo + fila texto/logo)-->
+                <div class="text-group bundle-anim-2">
+                  <span class="text-h2 bold align-left text-destacado">Tienes S/20</span>
+                  <div class="mol-fila-icono gap-xs">
+                    <span class="text-h3 medium align-left text-destacado">para usar en</span>
+                    <img class="bundle-logo-inline" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6aa300b23ebe00008876aa19/original.png?1789067441" alt="Turbo">
+                  </div>
+                </div>
+
+                <!--CTA + PILDORA LATERAL (imagen, misma altura que el CTA)-->
+                <div class="mol-fila-icono gap-xs bundle-anim-3">
+                  <a href="#" onclick="brazeBridge.logClick('0');" style="text-decoration: none;">
+                    <div class="cta-base cta-verde bundle-cta">Pide ahora</div>
+                  </a>
+                  <img class="bundle-pildora-cta" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6abacef141a9dd0083773929/original.png?1790627568" alt="Recibe en 10 minutos">
+                </div>
+
+                <!--LEGALES-->
+                <span class="text-legal regular align-left bundle-legal">Aplican términos y condiciones: https://promos.rappi.com/peru/promociones. Válido hasta agotar stock de 500 unidades. Imágenes referenciales. *Tiempo de entrega estimado. Puede variar dependiendo de la demanda, el tráfico u otros factores. https://promos.rappi.com/peru/turbo-fresh</span>
+
+              </div>
+            </div>
+            <!-- ===== SLIDE 3 · tipo logos ===== -->
+            <div class="swiper-slide bundle-slide" data-slide-tipo="logos" data-theme="beige">
+
+              <!--LOGOS ROTATIVOS-->
+              <div class="bundle-logos-rotativos" data-intervalo="1500" style="--logos-ancho: 22.5vw; --logos-right: 8vw; --logos-bottom: 20vw;">
+                <img class="bundle-logo-rotativo activo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf0c834a80086e81d76/original.png?1785170927" alt="Logo 1">
+                <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf032e3320084ee6958/original.png?1785170927" alt="Logo 2">
+                <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf03820fc0088c82334/original.png?1785170927" alt="Logo 3">
+                <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf0ffdd4900896d8d88/original.png?1785170927" alt="Logo 4">
+                <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf0c93e8b008684a270/original.png?1785170927" alt="Logo 5">
+              </div>
+
+              <div class="bundle-slide-contenido">
+
+                <!--TEXTOS-->
+                <div class="text-group bundle-anim-1">
+                  <span class="text-h3 medium align-left">Usa tus</span>
+                  <span class="text-h1 bold align-left text-destacado">$350</span>
+                </div>
+
+                <span class="text-h3 medium align-left bundle-anim-2">en Pizza Hut</span>
+
+                <!--CTA-->
+                <a class="bundle-anim-3" href="#" onclick="brazeBridge.logClick('0');" style="text-decoration: none;">
+                  <div class="cta-base cta-pro bundle-cta">Pedir ahora</div>
+                </a>
+
+                <!--LEGALES-->
+                <span class="text-legal regular align-left bundle-legal">Aplican términos y condiciones: https://promos.rappi.com/mexico/</span>
+
+              </div>
+            </div>
+
+          </div>
         </div>
+
+      </div>
 
       </div>
       <a href="#" class="close" onclick="brazeBridge.closeMessage()"></a>
@@ -1884,7 +2166,75 @@ function girarRuleta() {
           }
         }
       }
-  
+
+    </script>
+
+    <!-- SCRIPT BUNDLE BOTTOM (solo actúa si existe .bundle-swiper) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+    (function () {
+      var bundle = document.querySelector('.bundle-swiper');
+      if (!bundle || typeof Swiper === 'undefined') return;
+
+      // Cuenta los slides reales que dejó Liquid en el DOM
+      var totalSlides = bundle.querySelectorAll('.swiper-slide').length;
+
+      var bundleSwiper = new Swiper(bundle, {
+        spaceBetween: 0,
+        centeredSlides: true,
+        effect: 'fade',
+        fadeEffect: { crossFade: true },
+        speed: 500,
+        // Cada slide toma la altura de SU PROPIO contenido
+        autoHeight: true,
+        // Swiper necesita 3+ slides para "loop"; con 2 usa "rewind"
+        loop: totalSlides > 2,
+        rewind: totalSlides === 2,
+        autoplay: totalSlides > 1 ? {
+          delay: 4000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: false
+        } : false,
+        allowTouchMove: totalSlides > 1,
+        threshold: 5,
+        touchStartPreventDefault: false,
+        observer: true,
+        observeParents: true,
+        pagination: {
+          el: bundle.querySelector('.swiper-pagination'),
+          clickable: true
+        }
+      });
+
+      // Recalcula tamaños con las fuentes/imágenes ya cargadas
+      window.addEventListener('load', function () {
+        bundleSwiper.update();
+      });
+    })();
+
+    // Slides tipo "logos": rota los <img class="bundle-logo-rotativo"> de cada
+    // .bundle-logos-rotativos cada data-intervalo ms (default 1500).
+    (function () {
+      document.querySelectorAll('.bundle-logos-rotativos').forEach(function (caja) {
+        var logos = caja.querySelectorAll('.bundle-logo-rotativo');
+        if (logos.length < 2) return;
+        var intervalo = parseInt(caja.getAttribute('data-intervalo'), 10) || 1500;
+        var actual = 0;
+        logos.forEach(function (logo, i) { logo.classList.toggle('activo', i === 0); });
+
+        setTimeout(function () {
+          setInterval(function () {
+            var saliente = logos[actual];
+            actual = (actual + 1) % logos.length;
+            saliente.classList.remove('activo');
+            saliente.classList.add('saliendo');
+            logos[actual].classList.add('activo');
+            // Al terminar la salida vuelve a la derecha (sin transición)
+            setTimeout(function () { saliente.classList.remove('saliendo'); }, 500);
+          }, intervalo);
+        }, 1000);
+      });
+    })();
     </script>
   </body>
 </html>

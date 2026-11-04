@@ -1,0 +1,47 @@
+<!--
+  SLIDE BUNDLE BOTTOM · TIPO "logos"
+  En lugar de una imagen fija, muestra un logo circular que rota entre
+  N marcas (sale hacia la izquierda y entra el siguiente desde la derecha).
+  Va dentro de .bundle-swiper > .swiper-wrapper (templates/bundle-bottom.html).
+
+  Props:
+    - data-theme: tema del slide (fondo y colores de texto)
+    - .bundle-logos-rotativos:
+        --logos-ancho / --logos-right / --logos-bottom (inline): tamaño y posición
+        data-intervalo: ms entre cambios de logo (default 1500)
+    - Logos: un <img class="bundle-logo-rotativo"> por marca, en orden.
+      Para agregar uno copia una linea <img>; para quitarlo borrala.
+      El primero lleva la clase "activo" (es el que se ve al cargar).
+    - Textos, CTA y legales: editables
+-->
+<div class="swiper-slide bundle-slide" data-slide-tipo="logos" data-theme="beige">
+
+  <!--LOGOS ROTATIVOS-->
+  <div class="bundle-logos-rotativos" data-intervalo="1500" style="--logos-ancho: 22.5vw; --logos-right: 8vw; --logos-bottom: 20vw;">
+    <img class="bundle-logo-rotativo activo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf0c834a80086e81d76/original.png?1785170927" alt="Logo 1">
+    <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf032e3320084ee6958/original.png?1785170927" alt="Logo 2">
+    <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf03820fc0088c82334/original.png?1785170927" alt="Logo 3">
+    <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf0ffdd4900896d8d88/original.png?1785170927" alt="Logo 4">
+    <img class="bundle-logo-rotativo" src="https://braze-images.com/appboy/communication/assets/image_assets/images/6a678bf0c93e8b008684a270/original.png?1785170927" alt="Logo 5">
+  </div>
+
+  <div class="bundle-slide-contenido">
+
+    <!--TEXTOS-->
+    <div class="text-group bundle-anim-1">
+      <span class="text-h3 medium align-left">Usa tus</span>
+      <span class="text-h1 bold align-left text-destacado">$350</span>
+    </div>
+
+    <span class="text-h3 medium align-left bundle-anim-2">en Pizza Hut</span>
+
+    <!--CTA-->
+    <a class="bundle-anim-3" href="#" onclick="brazeBridge.logClick('0');" style="text-decoration: none;">
+      <div class="cta-base cta-pro bundle-cta">Pedir ahora</div>
+    </a>
+
+    <!--LEGALES-->
+    <span class="text-legal regular align-left bundle-legal">Aplican términos y condiciones: https://promos.rappi.com/mexico/</span>
+
+  </div>
+</div>

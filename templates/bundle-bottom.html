@@ -1,0 +1,27 @@
+<!--
+  ================================================================
+  TEMPLATE: BUNDLE BOTTOM (carrusel de slides con ola superior)
+  ================================================================
+  Requisitos del shell:
+    - Layout: <div class="contenedorfondo-flex inapp-bundle-bottom">
+    - La tarjeta (.contenedorinapp-flex) NO lleva con-padding-top.
+    - Este bloque va directo dentro de .contenedorinapp-flex
+      (no dentro de un contenedor-padding-*).
+    - Requiere el <script> de Swiper + "SCRIPT BUNDLE BOTTOM" del inappMaster.html.
+
+  SLIDES: dentro de .swiper-wrapper se inyectan N slides, en el orden
+  del carrusel, elegidos entre estos tipos (uno por archivo):
+    - templates/bundle-bottom-slide-producto.html  (data-slide-tipo="producto")
+    - templates/bundle-bottom-slide-logos.html     (data-slide-tipo="logos")
+  Se pueden mezclar y repetir. El JS cuenta los slides automaticamente
+  (1 = sin autoplay, 2 = rewind, 3+ = loop).
+  ================================================================
+-->
+<div class="swiper bundle-swiper">
+  <div class="swiper-pagination"></div>
+  <div class="swiper-wrapper">
+
+    <!-- SLIDES: inyectar aqui los bundle-bottom-slide-*.html -->
+
+  </div>
+</div>

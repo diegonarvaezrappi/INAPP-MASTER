@@ -2,7 +2,7 @@
 
 > **Propósito de este documento:** Servir como contexto para un agente de IA que genera In-Apps mediante una herramienta de drag & drop sobre un canvas vacío. Describe **cada elemento arrastrable** y **todas sus variaciones** (props, valores permitidos, valores por defecto, dónde puede vivir y cómo reacciona al tema).
 >
-> **Fuente de verdad:** `inappMaster.html` (shell + todos los estilos), `moleculas/`, `organismos/`, `templates/`. Todo lo aquí descrito ya está en producción **excepto** *Raspa y Gana* y *Ruleta* (templates en desarrollo).
+> **Fuente de verdad:** `inappMaster.html` (shell + todos los estilos), `moleculas/`, `organismos/`, `templates/`. Todo lo aquí descrito ya está en producción **excepto** *Raspa y Gana*, *Ruleta* y *Bundle Bottom* (templates en desarrollo).
 >
 > **Regla mental para el agente:** una In-App = `Tema` + `Layout` + un `shell base` fijo + una pila vertical de **bloques** dentro de un **contenedor**. Cada bloque es un átomo/molécula/organismo de este catálogo con sus modificadores.
 
@@ -36,6 +36,8 @@
 9. [TEMPLATES INTERACTIVOS](#9-templates-interactivos)
    - 9.1 Raspa y Gana *(en desarrollo)*
    - 9.2 Ruleta *(en desarrollo)*
+   - 9.3 Bundle Bottom (carrusel: slides tipo producto y logos) *(en desarrollo)*
+     - 9.3.1 Receta de ensamblaje + ejemplo + checklist
 10. [Apéndice: tabla maestra de tokens (machine-readable)](#10-apéndice-tabla-maestra-de-tokens-machine-readable)
 11. [Apéndice: reglas de composición y validación](#11-apéndice-reglas-de-composición-y-validación)
 
@@ -116,10 +118,12 @@ body[data-theme]                        ← Tema (colores)
 | `inapp-bottom` | Pegado abajo (sheet) | `100vw` | `10vw` (solo arriba) | encima de la tarjeta | Bottom sheet |
 | `inapp-top` | Pegado arriba | `90vw` | `6vw` (todo) | esquina sup. derecha | Banner superior |
 | `inapp-full-screen` | Pantalla completa | `100vw` | `0` | flotante abajo-centro | Takeover total |
+| `inapp-bundle-bottom` | Pegado abajo, borde superior en **ola** | `100vw` | `0` (máscara de ola) | sobre la ola, arriba a la derecha | Solo con el template **Bundle Bottom** (9.3) |
 
 **Reglas de layout:**
 - `inapp-bottom`: el footer añade `padding-bottom: 20vw` extra (para el gesto de cierre).
 - `inapp-full-screen`: `min-height: 100vh`, contenido centrado verticalmente; suele combinarse con **imagen de fondo + overlay + `.safe-area-content`**.
+- `inapp-bundle-bottom`: la tarjeta queda **transparente** (cada slide pinta su fondo), recortada con una máscara de ola; oculta `.cintillo`. No usar `con-padding-top` en la tarjeta.
 
 ---
 
@@ -703,6 +707,156 @@ contenedor-padding-centrado
 - **Pantalla de resultado:** su propio header ("¡Ganaste!"), un `deal-img` con el premio y su propio footer (CTA "Quiero mi premio").
 - **Requiere:** el `<script>` de ruleta del `inappMaster.html`.
 
+### 9.3 Bundle Bottom (carrusel)
+
+Bottom sheet con borde superior en ola y un carrusel (Swiper) de N slides; cada slide es una promo con su propio tema, imagen de producto, CTA y legales. Autoplay cada 4s con transición *fade*.
+
+**Shell requerido:** layout `inapp-bundle-bottom` en `.contenedorfondo-flex`; el template va **directo** dentro de `.contenedorinapp-flex` (sin `contenedor-padding-*` y sin `con-padding-top`).
+
+**Archivos (uno por pieza, para ensamblar):**
+
+| Archivo | Rol |
+|---|---|
+| `templates/bundle-bottom.html` | Contenedor del carrusel (`.bundle-swiper`); los slides se inyectan en `.swiper-wrapper`, en el comentario `<!-- SLIDES: ... -->` |
+| `templates/bundle-bottom-slide-producto.html` | Slide tipo **producto** (`data-slide-tipo="producto"`) |
+| `templates/bundle-bottom-slide-logos.html` | Slide tipo **logos** (`data-slide-tipo="logos"`) |
+
+Un carrusel = contenedor + N slides de cualquier tipo, mezclados y en cualquier orden.
+
+**Anatomía del contenedor:**
+```
+.contenedorinapp-flex                         ← transparente, con máscara de ola
+└─ swiper.bundle-swiper
+   ├─ swiper-pagination                       ← pastilla arriba-izquierda sobre la ola
+   └─ swiper-wrapper
+      └─ swiper-slide.bundle-slide[data-slide-tipo][data-theme] ×N
+```
+
+**Slide tipo `producto`** — imagen fija de producto:
+```
+swiper-slide.bundle-slide[data-slide-tipo="producto"][data-theme]
+├─ img.bundle-slide-img                       ← producto, absoluto abajo-derecha
+└─ bundle-slide-contenido                     ← columna alineada a la izquierda
+   ├─ .bundle-anim-1 > .atomo-tag-borde       (opcional)
+   ├─ .text-group.bundle-anim-2               (textos; opcional fila texto + img.bundle-logo-inline)
+   ├─ CTA .cta-base + .bundle-cta (.bundle-anim-3)
+   │   └─ opcional en fila: mol-fila-icono gap-xs + img.bundle-pildora-cta
+   └─ .text-legal.bundle-legal
+```
+- Props de la imagen (inline): `--img-ancho` (default `50vw`), `--img-right`, `--img-bottom` (default `0vw`).
+
+**Slide tipo `logos`** — logo circular que rota entre N marcas:
+```
+swiper-slide.bundle-slide[data-slide-tipo="logos"][data-theme]
+├─ div.bundle-logos-rotativos[data-intervalo] ← caja cuadrada, absoluta abajo-derecha
+│  └─ img.bundle-logo-rotativo ×N             ← el primero lleva .activo
+└─ bundle-slide-contenido                     ← mismo contenido que el tipo producto
+```
+- Props de la caja (inline): `--logos-ancho` (default `22.5vw`), `--logos-right` (default `8vw`), `--logos-bottom` (default `20vw`).
+- `data-intervalo`: ms entre cambios (default `1500`); arranca tras 1s.
+- **La lista de logos es HTML, no JS:** un `<img class="bundle-logo-rotativo">` por marca, en orden. Agregar/quitar logos = agregar/quitar `<img>`. Los logos se recortan en círculo (`border-radius: 50%`).
+- Animación: el logo actual sale hacia la izquierda (`.saliendo`) y el siguiente entra desde la derecha (`.activo`). Con 1 solo logo no rota.
+
+**Variaciones / puntos clave (ambos tipos):**
+- **Tema por slide:** `data-theme` va en cada `.bundle-slide` (no solo en `body`); cualquier tema del catálogo funciona (`neon`, `turbo`, `beige`, …). Textos y tag heredan `--color-texto` / `--color-destacado` del slide.
+- **Espacio superior:** `--bundle-espacio-top` en `.bundle-slide-contenido` (default `24vw`) deja libre la ola y la paginación.
+- **CTA:** `.cta-base` + variante de color (`cta-blanco` con `txt-gradiente`, `cta-verde`, `cta-pro`, …) + `.bundle-cta` (ancho fijo `38vw`, alto `9.4vw`).
+- **Paginación:** colores editables en `.bundle-swiper` con `--bundle-paginacion-fondo`, `--bundle-bullet`, `--bundle-bullet-activo`.
+- **Animación:** al activarse cada slide, `.bundle-anim-1/2/3` entran escalonados (0.1s / 0.3s / 0.5s).
+- **N slides:** el script cuenta los slides que deje Liquid; con 1 slide desactiva autoplay y swipe, con 2 usa `rewind`, con 3+ usa `loop`.
+- **Requiere:** Swiper 11 (CSS en `<head>` y JS) + el `<script>` "SCRIPT BUNDLE BOTTOM" del `inappMaster.html`.
+
+#### 9.3.1 Receta de ensamblaje (para el agente generador)
+
+Pasos para construir un In-App Bundle Bottom completo:
+
+1. **`<head>`:** el mismo del `inappMaster.html` (fuentes, todo el `<style>` y el CSS de Swiper `swiper@11/swiper-bundle.min.css`).
+2. **`<body data-theme="...">`:** el tema del body solo afecta a lo que queda fuera de los slides (backdrop); los colores reales los pone cada slide.
+3. **Shell con layout `inapp-bundle-bottom`:**
+   - `.contenedorfondo-flex.inapp-bundle-bottom`
+   - `.tag-flotante-slot` **vacío** (sin espacios ni saltos de línea dentro, para que `:empty` lo oculte).
+   - `.contenedorinapp-flex` **sin** `con-padding-top` y **sin** `--bg-image`.
+   - Mantener `.overlay-base.overlay-none` y `.cintillo` (el layout oculta el cintillo).
+4. **Contenedor:** pegar `templates/bundle-bottom.html` directo dentro de `.contenedorinapp-flex`.
+5. **Slides:** por cada slide pedido, en orden, pegar en `.swiper-wrapper` el archivo de su tipo:
+   - imagen fija de producto → `templates/bundle-bottom-slide-producto.html`
+   - logo rotativo de varias marcas → `templates/bundle-bottom-slide-logos.html`
+   y llenar sus props: `data-theme`, imagen (o lista de logos), textos, CTA (`href` / `logClick('n')` con índice distinto por CTA si se quieren medir por separado) y legales.
+6. **Scripts al final del `<body>`:** `swiper@11/swiper-bundle.min.js` + el bloque "SCRIPT BUNDLE BOTTOM" (inicializa el carrusel y rota los logos). Son genéricos: **no se editan** por campaña. Los scripts de Raspa y Gana y Ruleta pueden quedarse: no hacen nada si su template no está.
+
+**Ejemplo mínimo completo (body):**
+```html
+<body data-theme="neon">
+  <div class="contenedorfondo-flex inapp-bundle-bottom">
+    <div class="backdrop-cierre" onclick="brazeBridge.closeMessage()"></div>
+    <div class="contenedor-tag-flotante">
+      <div class="tag-flotante-slot" id="tag-flotante-slot"></div>
+      <div class="contenedorinapp-flex">
+        <div class="overlay-base overlay-none"></div>
+        <div class="cintillo"></div>
+
+        <div class="swiper bundle-swiper">
+          <div class="swiper-pagination"></div>
+          <div class="swiper-wrapper">
+
+            <!-- Slide tipo producto -->
+            <div class="swiper-slide bundle-slide" data-slide-tipo="producto" data-theme="turbo">
+              <img class="bundle-slide-img" src="URL-PRODUCTO" alt="" style="--img-ancho: 42vw; --img-right: 0vw; --img-bottom: 0vw;">
+              <div class="bundle-slide-contenido">
+                <span class="bundle-anim-1"><span class="atomo-tag-borde">Regalo de Bienvenida</span></span>
+                <div class="text-group bundle-anim-2">
+                  <span class="text-h2 bold align-left text-destacado">Tienes S/20</span>
+                </div>
+                <a class="bundle-anim-3" href="DEEPLINK" onclick="brazeBridge.logClick('0');" style="text-decoration: none;">
+                  <div class="cta-base cta-verde bundle-cta">Pide ahora</div>
+                </a>
+                <span class="text-legal regular align-left bundle-legal">Aplican términos y condiciones…</span>
+              </div>
+            </div>
+
+            <!-- Slide tipo logos -->
+            <div class="swiper-slide bundle-slide" data-slide-tipo="logos" data-theme="beige">
+              <div class="bundle-logos-rotativos" data-intervalo="1500" style="--logos-ancho: 22.5vw; --logos-right: 8vw; --logos-bottom: 20vw;">
+                <img class="bundle-logo-rotativo activo" src="URL-LOGO-1" alt="Logo 1">
+                <img class="bundle-logo-rotativo" src="URL-LOGO-2" alt="Logo 2">
+              </div>
+              <div class="bundle-slide-contenido">
+                <div class="text-group bundle-anim-1">
+                  <span class="text-h3 medium align-left">Usa tus</span>
+                  <span class="text-h1 bold align-left text-destacado">$350</span>
+                </div>
+                <a class="bundle-anim-3" href="DEEPLINK" onclick="brazeBridge.logClick('1');" style="text-decoration: none;">
+                  <div class="cta-base cta-pro bundle-cta">Pedir ahora</div>
+                </a>
+                <span class="text-legal regular align-left bundle-legal">Aplican términos y condiciones…</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <a href="#" class="close" onclick="brazeBridge.closeMessage()"></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>/* SCRIPT BUNDLE BOTTOM: copiar tal cual del inappMaster.html */</script>
+</body>
+```
+
+**Checklist de validación Bundle Bottom:**
+- [ ] Layout `inapp-bundle-bottom` (nunca `inapp-bottom` ni otro).
+- [ ] `.contenedorinapp-flex` sin `con-padding-top` y `.tag-flotante-slot` vacío.
+- [ ] Cada slide tiene `swiper-slide bundle-slide`, `data-slide-tipo` (`producto` | `logos`) y `data-theme`.
+- [ ] Tipo `producto`: exactamente un `img.bundle-slide-img`. Tipo `logos`: un `div.bundle-logos-rotativos` con ≥1 `img.bundle-logo-rotativo`, el primero con `.activo`.
+- [ ] Todo el contenido visible va dentro de `.bundle-slide-contenido`.
+- [ ] Textos con átomos `text-*` + peso; sin `color:` inline (lo da el tema del slide).
+- [ ] CTA = `.cta-base` + variante + `.bundle-cta`, con `brazeBridge.logClick('n')` y **sin** `closeMessage()`.
+- [ ] Legales con `.text-legal.bundle-legal`.
+- [ ] Liquid (`{% if %}` por país, etc.) solo **dentro** de textos/URLs, o envolviendo slides completos; el JS cuenta los slides que queden en el DOM.
+- [ ] Swiper JS + "SCRIPT BUNDLE BOTTOM" presentes al final del body.
+
 ---
 
 ## 10. Apéndice: tabla maestra de tokens (machine-readable)
@@ -713,7 +867,7 @@ Escala de referencia para que el generador valide props. Todos los valores en `v
 temas: [neon, beige, morado, turbo, turbo-rest, blanco, pro, pro-black, celeste, rts-diamante, oscuro]
 tema_default: neon
 
-layouts: [inapp-center, inapp-bottom, inapp-top, inapp-full-screen]
+layouts: [inapp-center, inapp-bottom, inapp-top, inapp-full-screen, inapp-bundle-bottom]   # inapp-bundle-bottom solo con template bundle-bottom
 layout_default: inapp-center
 
 texto:
@@ -779,7 +933,10 @@ headers: [header-text, header-tag-text, header-logo-text, header-logo-text-tag, 
 
 organismos: [deal-img, deal-html, org-caja-html-libre]
 
-templates_interactivos: [raspa-gana, ruleta]   # en desarrollo, requieren <script>
+templates_interactivos: [raspa-gana, ruleta, bundle-bottom]   # en desarrollo, requieren <script>
+bundle_bottom_slides:   # se inyectan dentro de templates/bundle-bottom.html (.swiper-wrapper)
+  producto: templates/bundle-bottom-slide-producto.html   # data-slide-tipo="producto"
+  logos: templates/bundle-bottom-slide-logos.html         # data-slide-tipo="logos"
 ```
 
 ---
@@ -799,7 +956,8 @@ Reglas que el agente generador **debe** cumplir para producir HTML válido:
 9. **Todo en `vw`.** Nunca introducir tamaños en `px` para elementos visibles.
 10. **`brazeBridge`** es el puente nativo: `closeMessage()` (para botones de cierre X y backdrop), `logClick('n')` (para botones CTA con deeplink/href; no incluir `closeMessage()` ni `return false;` para no interrumpir la navegación), `logCustomEvent(...)` (eventos de juegos).
 11. **Tag flotante** va exclusivamente dentro de `#tag-flotante-slot` (parte del shell); si no se usa, el slot queda vacío y se auto-oculta. El **tag de RTS flotante** (checkbox dedicado) inyecta un bloque fijo (imagen "Exclusivo Pro") y agrega `con-padding-top` a `.contenedorinapp-flex` **por defecto**; un control independiente permite quitar solo ese espacio sin desactivar el tag (ver 6.5).
-12. **Templates interactivos requieren su `<script>`** (scratch / ruleta) del `inappMaster.html`; no funcionan solo con HTML.
+12. **Templates interactivos requieren su `<script>`** (scratch / ruleta / bundle bottom + Swiper) del `inappMaster.html`; no funcionan solo con HTML.
+13. **Bundle Bottom** solo con layout `inapp-bundle-bottom`; es el único caso donde `data-theme` va en un elemento interno (cada `.bundle-slide`) además de `body`.
 
 ---
 
